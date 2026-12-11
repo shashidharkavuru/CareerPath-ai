@@ -4,6 +4,7 @@
 const path = require("path");
 const express = require("express");
 const connectDB = require("./config/db");
+const indexRoutes = require("./routes/indexRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -16,9 +17,11 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.static(path.join(__dirname, "public")));
 
 // ---------- Routes ----------
-// Temporary: this moves into routes/indexRoutes.js in Task 7.
-app.get("/", (req, res) => {
-  res.render("pages/landing", { title: "Home" });
+app.use("/", indexRoutes);
+
+// ---------- 404: no route matched ----------
+app.use((req, res) => {
+  res.status(404).render("pages/404", { title: "Page not found" });
 });
 
 // ---------- Start server (only after the database connects) ----------

@@ -427,3 +427,24 @@ ol {
     padding: 24px;
   }
 }
+
+/* ---------- Navbar (logged-in state) ---------- */
+.nav-actions {
+  align-items: center;
+}
+
+.nav-greeting {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.inline-form {
+  display: inline;
+}
+
+@media (max-width: 600px) {
+  .nav-greeting {
+    display: none;
+  }
+}

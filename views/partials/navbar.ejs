@@ -2,8 +2,15 @@
   <nav class="container navbar" aria-label="Main navigation">
     <a href="/" class="brand">CareerPath<span class="brand-accent"> AI</span></a>
     <div class="nav-actions">
-      <a href="/login" class="btn btn-outline">Log in</a>
-      <a href="/register" class="btn btn-primary">Sign up</a>
+      <% if (locals.currentUser) { %>
+        <span class="nav-greeting">Hi, <%= currentUser.name %></span>
+        <form action="/logout" method="POST" class="inline-form">
+          <button type="submit" class="btn btn-outline">Log out</button>
+        </form>
+      <% } else { %>
+        <a href="/login" class="btn btn-outline">Log in</a>
+        <a href="/register" class="btn btn-primary">Sign up</a>
+      <% } %>
     </div>
   </nav>
 </header>

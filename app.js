@@ -4,19 +4,28 @@
 const path = require("path");
 const express = require("express");
 const connectDB = require("./config/db");
+const createSessionMiddleware = require("./config/session");
+const setCurrentUser = require("./middleware/setCurrentUser");
 const indexRoutes = require("./routes/indexRoutes");
 const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Hosting platforms put the app behind a proxy; needed for secure cookies in production.
+if (process.env.NODE_ENV === "production") {
+  app.set("trust proxy", 1);
+}
+
 // ---------- View engine (EJS) ----------
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
-// ---------- Built-in middleware ----------
+// ---------- Middleware (order matters) ----------
 app.use(express.static(path.join(__dirname, "public")));
-app.use(express.urlencoded({ extended: false })); // parses HTML form data into req.body
+app.use(express.urlencoded({ extended: false }));
+app.use(createSessionMiddleware());
+app.use(setCurrentUser);
 
 // ---------- Routes ----------
 app.use("/", indexRoutes);

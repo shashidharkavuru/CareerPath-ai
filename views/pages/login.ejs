@@ -6,6 +6,10 @@
     <h1>Welcome back</h1>
     <p class="auth-subtitle">Log in to continue your preparation.</p>
 
+    <% if (locals.successMessage) { %>
+      <div class="alert alert-success" role="status"><%= successMessage %></div>
+    <% } %>
+
     <%- include("../partials/formErrors") %>
 
     <form action="/login" method="POST">

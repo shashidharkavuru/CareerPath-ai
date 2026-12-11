@@ -5,6 +5,7 @@
       <% if (locals.currentUser) { %>
         <span class="nav-greeting">Hi, <%= currentUser.name %></span>
         <a href="/dashboard" class="btn btn-outline">Dashboard</a>
+        <a href="/profile" class="btn btn-outline">Profile</a>
         <form action="/logout" method="POST" class="inline-form">
           <button type="submit" class="btn btn-outline">Log out</button>
         </form>

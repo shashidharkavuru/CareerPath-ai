@@ -10,6 +10,7 @@ const errorHandler = require("./middleware/errorHandler");
 const indexRoutes = require("./routes/indexRoutes");
 const authRoutes = require("./routes/authRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
+const profileRoutes = require("./routes/profileRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -33,6 +34,7 @@ app.use(setCurrentUser);
 app.use("/", indexRoutes);
 app.use("/", authRoutes);
 app.use("/", dashboardRoutes);
+app.use("/", profileRoutes);
 
 // ---------- 404: no route matched ----------
 app.use((req, res) => {

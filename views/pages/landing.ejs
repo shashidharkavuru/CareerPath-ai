@@ -1,9 +1,69 @@
 <%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
 
-<main class="container">
-  <h1>CareerPath AI</h1>
-  <p>From First Year to First Job.</p>
-  <p class="status">EJS and partials are working.</p>
+<main class="site-main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="eyebrow">For B.Tech students · First year to placements</p>
+      <h1 class="hero-title">From your first year to your first job, with a clear plan.</h1>
+      <p class="hero-text">
+        CareerPath AI gives engineering students a year-by-year roadmap, coding and aptitude practice,
+        project ideas, internship tracking and an AI career assistant, all in one place.
+      </p>
+      <div class="hero-actions">
+        <a href="/register" class="btn btn-primary btn-lg">Create free account</a>
+        <a href="/login" class="btn btn-ghost btn-lg">Log in</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Four-year journey -->
+  <section class="section" aria-labelledby="journey-heading">
+    <div class="container">
+      <h2 id="journey-heading" class="section-title">A roadmap for every year</h2>
+      <p class="section-subtitle">Know exactly what to focus on, whichever year of B.Tech you're in.</p>
+
+      <ol class="card-grid">
+        <% years.forEach((item) => { %>
+          <li class="card year-card">
+            <span class="badge">Year <%= item.year %></span>
+            <h3><%= item.title %></h3>
+            <p><%= item.text %></p>
+          </li>
+        <% }); %>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section section-alt" aria-labelledby="features-heading">
+    <div class="container">
+      <h2 id="features-heading" class="section-title">Everything you need to prepare</h2>
+      <p class="section-subtitle">One platform instead of ten bookmarks.</p>
+
+      <ul class="card-grid">
+        <% features.forEach((feature, index) => { %>
+          <li class="card">
+            <span class="badge"><%= String(index + 1).padStart(2, "0") %></span>
+            <h3><%= feature.title %></h3>
+            <p><%= feature.text %></p>
+          </li>
+        <% }); %>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Call to action -->
+  <section class="section cta">
+    <div class="container">
+      <h2>Start planning your career today</h2>
+      <p>Create a free account and see the roadmap for your current year.</p>
+      <a href="/register" class="btn btn-primary btn-lg">Get started</a>
+    </div>
+  </section>
+
 </main>
 
 <%- include("../partials/footer") %>

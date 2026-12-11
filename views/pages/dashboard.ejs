@@ -1,0 +1,27 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+
+<main class="site-main page">
+  <div class="container">
+    <header class="dashboard-header">
+      <h1>Welcome, <%= user.name %></h1>
+      <p class="dashboard-subtitle"><%= user.email %></p>
+    </header>
+
+    <div class="card-grid">
+      <section class="card">
+        <span class="badge">Current year</span>
+        <p class="stat-value">Year <%= user.year %></p>
+        <p>Your roadmap will focus on Year <%= user.year %> tasks.</p>
+      </section>
+
+      <section class="card">
+        <span class="badge">Profile</span>
+        <p class="stat-value"><%= profileFilled %> / <%= profileTotal %></p>
+        <p>Profile details completed. A complete profile gives better recommendations.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<%- include("../partials/footer") %>

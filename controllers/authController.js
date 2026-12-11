@@ -74,12 +74,17 @@ async function registerUser(req, res, next) {
 // GET /login
 function showLoginPage(req, res) {
   let successMessage = null;
+  const errors = [];
+
   if (req.query.registered === "1") {
     successMessage = "Account created successfully. Please log in.";
   } else if (req.query.loggedOut === "1") {
     successMessage = "You have been logged out.";
+  } else if (req.query.required === "1") {
+    errors.push("Please log in to view that page.");
   }
-  renderLoginPage(res, { successMessage });
+
+  renderLoginPage(res, { successMessage, errors });
 }
 
 // POST /login
@@ -117,7 +122,7 @@ async function loginUser(req, res, next) {
 
       req.session.save((saveError) => {
         if (saveError) return next(saveError);
-        return res.redirect("/");
+          return res.redirect("/dashboard");
       });
     });
   } catch (error) {

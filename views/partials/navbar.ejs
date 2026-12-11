@@ -1,9 +1,10 @@
 <header class="site-header">
   <nav class="container navbar" aria-label="Main navigation">
-    <a href="/" class="brand">CareerPath<span class="brand-accent"> AI</span></a>
+    <a href="<%= locals.currentUser ? '/dashboard' : '/' %>" class="brand">CareerPath<span class="brand-accent"> AI</span></a>
     <div class="nav-actions">
       <% if (locals.currentUser) { %>
         <span class="nav-greeting">Hi, <%= currentUser.name %></span>
+        <a href="/dashboard" class="btn btn-outline">Dashboard</a>
         <form action="/logout" method="POST" class="inline-form">
           <button type="submit" class="btn btn-outline">Log out</button>
         </form>

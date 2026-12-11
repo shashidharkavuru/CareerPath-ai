@@ -6,8 +6,10 @@ const express = require("express");
 const connectDB = require("./config/db");
 const createSessionMiddleware = require("./config/session");
 const setCurrentUser = require("./middleware/setCurrentUser");
+const errorHandler = require("./middleware/errorHandler");
 const indexRoutes = require("./routes/indexRoutes");
 const authRoutes = require("./routes/authRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -30,11 +32,15 @@ app.use(setCurrentUser);
 // ---------- Routes ----------
 app.use("/", indexRoutes);
 app.use("/", authRoutes);
+app.use("/", dashboardRoutes);
 
 // ---------- 404: no route matched ----------
 app.use((req, res) => {
   res.status(404).render("pages/404", { title: "Page not found" });
 });
+
+// ---------- Error handler (must be last) ----------
+app.use(errorHandler);
 
 // ---------- Start server (only after the database connects) ----------
 async function startServer() {

@@ -2,6 +2,7 @@
 // Authentication routes: maps each URL to a controller function.
 
 const express = require("express");
+const { redirectIfLoggedIn } = require("../middleware/auth");
 const {
   showRegisterPage,
   registerUser,
@@ -12,10 +13,10 @@ const {
 
 const router = express.Router();
 
-router.get("/register", showRegisterPage);
-router.post("/register", registerUser);
-router.get("/login", showLoginPage);
-router.post("/login", loginUser);
+router.get("/register", redirectIfLoggedIn, showRegisterPage);
+router.post("/register", redirectIfLoggedIn, registerUser);
+router.get("/login", redirectIfLoggedIn, showLoginPage);
+router.post("/login", redirectIfLoggedIn, loginUser);
 router.post("/logout", logoutUser);
 
 module.exports = router;

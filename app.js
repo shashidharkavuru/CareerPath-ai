@@ -5,6 +5,7 @@ const path = require("path");
 const express = require("express");
 const connectDB = require("./config/db");
 const indexRoutes = require("./routes/indexRoutes");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -18,6 +19,7 @@ app.use(express.static(path.join(__dirname, "public")));
 
 // ---------- Routes ----------
 app.use("/", indexRoutes);
+app.use("/", authRoutes);
 
 // ---------- 404: no route matched ----------
 app.use((req, res) => {

@@ -1,0 +1,55 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+
+<main class="site-main page">
+  <div class="container">
+
+    <nav class="year-tabs" aria-label="Roadmap years">
+      <% years.forEach((y) => { %>
+        <a href="/roadmap/<%= y %>"
+           class="year-tab <%= y === roadmap.year ? 'active' : '' %>"
+           <%= y === roadmap.year ? 'aria-current=page' : '' %>>
+          Year <%= y %><%= y === studentYear ? ' (you)' : '' %>
+        </a>
+      <% }); %>
+    </nav>
+
+    <header class="roadmap-header">
+      <h1>Year <%= roadmap.year %>: <%= roadmap.title %></h1>
+      <p class="dashboard-subtitle"><%= roadmap.summary %></p>
+
+      <p class="progress-label"><%= completedCount %> of <%= tasks.length %> tasks completed (<%= percent %>%)</p>
+      <div class="progress" role="progressbar" aria-label="Year <%= roadmap.year %> progress"
+           aria-valuenow="<%= percent %>" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-fill" style="width: <%= percent %>%"></div>
+      </div>
+    </header>
+
+    <ol class="task-list">
+      <% tasks.forEach((task) => { %>
+        <li id="task-<%= task.id %>" class="card task-item <%= task.completed ? 'is-done' : '' %>">
+          <div class="task-body">
+            <span class="badge"><%= task.categoryLabel %></span>
+            <h3><%= task.title %></h3>
+            <p><%= task.description %></p>
+          </div>
+
+          <% if (task.completed) { %>
+            <form action="/roadmap/tasks/<%= task.id %>/uncomplete" method="POST">
+              <span class="done-label">&#10003; Completed</span>
+              <button type="submit" class="btn btn-outline">Mark as not done</button>
+            </form>
+          <% } else { %>
+            <form action="/roadmap/tasks/<%= task.id %>/complete" method="POST">
+              <button type="submit" class="btn btn-primary">Mark complete</button>
+            </form>
+          <% } %>
+        </li>
+      <% }); %>
+    </ol>
+
+    <p class="form-hint">This roadmap is general guidance written for CareerPath AI, not an official university syllabus.</p>
+  </div>
+</main>
+
+<%- include("../partials/footer") %>

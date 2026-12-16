@@ -699,3 +699,9 @@ ol {
   .sidebar-links { flex-direction: row; overflow-x: auto; }
   .sidebar-link { white-space: nowrap; }
 }
+
+.card .stat-value {
+  margin: 12px 0 4px;
+  font-size: 2rem;
+  font-weight: 700;
+}

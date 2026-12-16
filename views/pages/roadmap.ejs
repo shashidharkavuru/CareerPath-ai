@@ -1,8 +1,7 @@
 <%- include("../partials/head") %>
 <%- include("../partials/navbar") %>
 
-<main class="site-main page">
-  <div class="container">
+<%- include("../partials/appStart") %>
 
     <nav class="year-tabs" aria-label="Roadmap years">
       <% years.forEach((y) => { %>
@@ -49,7 +48,6 @@
     </ol>
 
     <p class="form-hint">This roadmap is general guidance written for CareerPath AI, not an official university syllabus.</p>
-  </div>
-</main>
+  <%- include("../partials/appEnd") %>
 
 <%- include("../partials/footer") %>

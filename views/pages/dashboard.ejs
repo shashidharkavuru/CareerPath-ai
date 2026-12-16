@@ -1,28 +1,71 @@
 <%- include("../partials/head") %>
 <%- include("../partials/navbar") %>
+<%- include("../partials/appStart") %>
 
-<main class="site-main page">
-  <div class="container">
-    <header class="dashboard-header">
-      <h1>Welcome, <%= user.name %></h1>
-      <p class="dashboard-subtitle"><%= user.email %></p>
-    </header>
+<header class="dashboard-header">
+  <h1>Welcome, <%= user.name %></h1>
+  <p class="dashboard-subtitle"><%= user.email %> &middot; Year <%= user.year %></p>
+</header>
 
-    <div class="card-grid">
-      <section class="card">
-        <span class="badge">Current year</span>
-        <p class="stat-value">Year <%= user.year %></p>
-        <p>Your roadmap will focus on Year <%= user.year %> tasks.</p>
-      </section>
+<div class="card-grid">
+  <section class="card">
+    <span class="badge">Overall roadmap</span>
+    <p class="stat-value"><%= roadmap.overall.percent %>%</p>
+    <p><%= roadmap.overall.completed %> of <%= roadmap.overall.total %> tasks across all four years.</p>
+  </section>
 
-      <section class="card">
-        <span class="badge">Profile</span>
-        <p class="stat-value"><%= profileFilled %> / <%= profileTotal %></p>
-        <p>Profile details completed. A complete profile gives better recommendations.</p>
-        <a href="/profile" class="card-link">Edit profile →</a>
-      </section>
-    </div>
-  </div>
-</main>
+  <section class="card">
+    <span class="badge">Year <%= user.year %> progress</span>
+    <% if (currentYearProgress) { %>
+      <p class="stat-value"><%= currentYearProgress.percent %>%</p>
+      <p><%= currentYearProgress.completed %> of <%= currentYearProgress.total %> tasks this year.</p>
+    <% } else { %>
+      <p>Roadmap not available yet.</p>
+    <% } %>
+    <a href="/roadmap" class="card-link">Open roadmap &rarr;</a>
+  </section>
 
+  <section class="card">
+    <span class="badge">Profile</span>
+    <p class="stat-value"><%= profileFilled %> / <%= profileTotal %></p>
+    <p>Profile details completed.</p>
+    <a href="/profile" class="card-link">Edit profile &rarr;</a>
+  </section>
+</div>
+
+<section class="card dashboard-section">
+  <h2>Recommended next steps</h2>
+  <% if (roadmap.nextSteps.length === 0) { %>
+    <p>You have completed every roadmap task from Year <%= user.year %> onwards. Great work!</p>
+  <% } else { %>
+    <ol class="next-steps">
+      <% roadmap.nextSteps.forEach((step) => { %>
+        <li>
+          <a href="/roadmap/<%= step.year %>#task-<%= step.id %>"><%= step.title %></a>
+          <span class="next-step-meta">Year <%= step.year %> &middot; <%= step.categoryLabel %></span>
+        </li>
+      <% }); %>
+    </ol>
+  <% } %>
+</section>
+
+<section class="card dashboard-section">
+  <h2>Progress by year</h2>
+  <ul class="year-progress-list">
+    <% roadmap.years.forEach((entry) => { %>
+      <li>
+        <div class="year-progress-label">
+          <a href="/roadmap/<%= entry.year %>">Year <%= entry.year %>: <%= entry.title %></a>
+          <span><%= entry.completed %>/<%= entry.total %></span>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Year <%= entry.year %> progress"
+             aria-valuenow="<%= entry.percent %>" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-fill" style="width: <%= entry.percent %>%"></div>
+        </div>
+      </li>
+    <% }); %>
+  </ul>
+</section>
+
+<%- include("../partials/appEnd") %>
 <%- include("../partials/footer") %>

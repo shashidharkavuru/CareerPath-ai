@@ -1,0 +1,21 @@
+<%
+  const sidebarLinks = [
+    { href: "/dashboard", label: "Dashboard" },
+    { href: "/roadmap", label: "Career Roadmap" },
+    { href: "/profile", label: "My Profile" },
+  ];
+%>
+<aside class="sidebar">
+  <nav aria-label="App navigation">
+    <ul class="sidebar-links">
+      <% sidebarLinks.forEach((link) => { %>
+        <% const isActive = (locals.currentPath || "").startsWith(link.href); %>
+        <li>
+          <a href="<%= link.href %>" class="sidebar-link<%= isActive ? ' active' : '' %>"<%- isActive ? ' aria-current="page"' : '' %>>
+            <%= link.label %>
+          </a>
+        </li>
+      <% }); %>
+    </ul>
+  </nav>
+</aside>

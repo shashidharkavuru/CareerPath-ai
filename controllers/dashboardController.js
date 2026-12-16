@@ -1,7 +1,8 @@
 // controllers/dashboardController.js
-// The student's dashboard. Day 3 adds roadmap, coding and aptitude progress.
+// The student's dashboard: profile completeness and roadmap progress from real data.
 
 const { User } = require("../models/User");
+const { getRoadmapSummary } = require("../services/progressService");
 
 const PROFILE_FIELDS = ["college", "branch", "languages", "skills", "careerGoal"];
 
@@ -16,17 +17,20 @@ function countFilledProfileFields(user) {
 // GET /dashboard  (protected by requireLogin)
 async function showDashboard(req, res) {
   const user = await User.findById(req.session.userId).lean();
-
-  // The account was deleted while the session still existed
   if (!user) {
     return req.session.destroy(() => res.redirect("/login"));
   }
+
+  const roadmap = await getRoadmapSummary(user._id, user.year);
+  const currentYearProgress = roadmap.years.find((entry) => entry.year === user.year) || null;
 
   return res.render("pages/dashboard", {
     title: "Dashboard",
     user,
     profileFilled: countFilledProfileFields(user),
     profileTotal: PROFILE_FIELDS.length,
+    roadmap,
+    currentYearProgress,
   });
 }
 

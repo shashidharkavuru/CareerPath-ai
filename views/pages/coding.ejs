@@ -1,0 +1,69 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+<%- include("../partials/appStart") %>
+
+<header class="dashboard-header">
+  <h1>Coding practice</h1>
+  <p class="dashboard-subtitle"><%= solvedTotal %> of <%= totalQuestions %> questions solved</p>
+</header>
+
+<form class="card filter-bar" method="GET" action="/coding">
+  <div class="form-group">
+    <label for="topic">Topic</label>
+    <select id="topic" name="topic">
+      <option value="">All topics</option>
+      <% topics.forEach((topic) => { %>
+        <option value="<%= topic.value %>" <%= filters.topic === topic.value ? "selected" : "" %>><%= topic.label %></option>
+      <% }); %>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="difficulty">Difficulty</label>
+    <select id="difficulty" name="difficulty">
+      <option value="">All levels</option>
+      <% difficulties.forEach((level) => { %>
+        <option value="<%= level.value %>" <%= filters.difficulty === level.value ? "selected" : "" %>><%= level.label %></option>
+      <% }); %>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="status">Status</label>
+    <select id="status" name="status">
+      <option value="">All questions</option>
+      <option value="solved" <%= filters.status === "solved" ? "selected" : "" %>>Solved</option>
+      <option value="unsolved" <%= filters.status === "unsolved" ? "selected" : "" %>>Not solved</option>
+    </select>
+  </div>
+
+  <div class="filter-actions">
+    <button type="submit" class="btn btn-primary">Apply</button>
+    <a href="/coding" class="btn btn-outline">Clear</a>
+  </div>
+</form>
+
+<% if (groups.length === 0) { %>
+  <p class="card">No questions match these filters.</p>
+<% } %>
+
+<% groups.forEach((group) => { %>
+  <section class="card topic-group">
+    <div class="topic-header">
+      <h2><%= group.label %></h2>
+      <span class="badge"><%= group.solvedCount %> / <%= group.questions.length %> solved</span>
+    </div>
+    <ul class="question-list">
+      <% group.questions.forEach((item) => { %>
+        <li class="question-row">
+          <a href="/coding/<%= item.slug %>"><%= item.title %></a>
+          <span class="difficulty difficulty-<%= item.difficulty %>"><%= item.difficultyLabel %></span>
+          <span class="status <%= item.solved ? 'is-solved' : '' %>"><%= item.solved ? "Solved" : "Not solved" %></span>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+<% }); %>
+
+<%- include("../partials/appEnd") %>
+<%- include("../partials/footer") %>

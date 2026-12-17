@@ -1,0 +1,61 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+<%- include("../partials/appStart") %>
+
+<p><a href="/coding" class="back-link">&larr; All questions</a></p>
+
+<header class="dashboard-header">
+  <h1><%= question.title %></h1>
+  <p class="question-meta">
+    <span class="badge"><%= topicLabel %></span>
+    <span class="difficulty difficulty-<%= question.difficulty %>"><%= difficultyLabel %></span>
+    <% if (solved) { %><span class="status is-solved">Solved</span><% } %>
+  </p>
+</header>
+
+<section class="card question-section">
+  <h2>Problem</h2>
+  <p><%= question.statement %></p>
+</section>
+
+<section class="card question-section">
+  <h2>Examples</h2>
+  <% question.examples.forEach((example, index) => { %>
+    <div class="example">
+      <p class="example-title">Example <%= index + 1 %></p>
+      <pre><code>Input:  <%= example.input %>
+Output: <%= example.output %></code></pre>
+      <% if (example.explanation) { %>
+        <p class="form-hint"><%= example.explanation %></p>
+      <% } %>
+    </div>
+  <% }); %>
+</section>
+
+<section class="card question-section">
+  <h2>Hints</h2>
+  <% question.hints.forEach((hint, index) => { %>
+    <details class="reveal">
+      <summary>Show hint <%= index + 1 %></summary>
+      <p><%= hint %></p>
+    </details>
+  <% }); %>
+</section>
+
+<section class="card question-section">
+  <h2>Solution approach</h2>
+  <details class="reveal">
+    <summary>Show approach (try the problem first)</summary>
+    <p><%= question.approach %></p>
+    <p><strong>Time:</strong> <%= question.timeComplexity %> &middot; <strong>Space:</strong> <%= question.spaceComplexity %></p>
+  </details>
+</section>
+
+<form action="/coding/<%= question.slug %>/<%= solved ? 'unsolve' : 'solve' %>" method="POST" class="solve-form">
+  <button type="submit" class="btn <%= solved ? 'btn-outline' : 'btn-primary' %>">
+    <%= solved ? "Mark as not solved" : "Mark as solved" %>
+  </button>
+</form>
+
+<%- include("../partials/appEnd") %>
+<%- include("../partials/footer") %>

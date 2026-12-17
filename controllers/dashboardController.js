@@ -1,8 +1,9 @@
 // controllers/dashboardController.js
-// The student's dashboard: profile completeness and roadmap progress from real data.
+// The student's dashboard: profile, roadmap and coding progress from real data.
 
 const { User } = require("../models/User");
 const { getRoadmapSummary } = require("../services/progressService");
+const { getCodingSummary } = require("../services/codingService");
 
 const PROFILE_FIELDS = ["college", "branch", "languages", "skills", "careerGoal"];
 
@@ -21,7 +22,11 @@ async function showDashboard(req, res) {
     return req.session.destroy(() => res.redirect("/login"));
   }
 
-  const roadmap = await getRoadmapSummary(user._id, user.year);
+  // Both summaries only need the user, so they run at the same time
+  const [roadmap, coding] = await Promise.all([
+    getRoadmapSummary(user._id, user.year),
+    getCodingSummary(user._id),
+  ]);
   const currentYearProgress = roadmap.years.find((entry) => entry.year === user.year) || null;
 
   return res.render("pages/dashboard", {
@@ -30,6 +35,7 @@ async function showDashboard(req, res) {
     profileFilled: countFilledProfileFields(user),
     profileTotal: PROFILE_FIELDS.length,
     roadmap,
+    coding,
     currentYearProgress,
   });
 }

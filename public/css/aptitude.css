@@ -1569,3 +1569,71 @@
   gap: 10px;
   flex-wrap: wrap;
 }
+
+/* ================= AI Career Assistant ================= */
+.asst-page {
+  max-width: 860px;
+}
+
+.asst-form-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 0.8rem;
+}
+
+.asst-form:not(.is-enhanced) .asst-js-only {
+  display: none;
+}
+
+.asst-examples {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.asst-example {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--navy-800);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.asst-example:hover {
+  border-color: #a5b4fc;
+  background: var(--blue-50);
+}
+
+.asst-list {
+  display: grid;
+  gap: 14px;
+}
+
+.asst-question {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--blue-50);
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+/* Plain text answer: keep the AI's line breaks, never render it as HTML */
+.asst-answer {
+  white-space: pre-wrap;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.asst-meta {
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}

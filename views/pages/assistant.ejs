@@ -1,0 +1,65 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+<%- include("../partials/appStart") %>
+
+<div class="apt-page asst-page">
+  <header class="apt-header">
+    <div>
+      <h1>AI Career Assistant</h1>
+      <p>Ask about skills, projects, internships or interview preparation. Answers use your year, branch, career goal and skills.</p>
+    </div>
+  </header>
+
+  <p class="trk-honesty">
+    <%- include("../partials/icon", { name: "alert", size: 16 }) %>
+    Answers are AI-generated (Google Gemini) and can contain mistakes. Do not type personal details such as your phone number or address.
+  </p>
+
+  <% if (error) { %><div class="alert alert-error" role="alert"><%= error %></div><% } %>
+
+  <form method="POST" action="/assistant" class="apt-card asst-form" id="asst-form">
+    <div class="form-group">
+      <label for="question">Your question</label>
+      <textarea id="question" name="question" rows="4" minlength="5" maxlength="1000" required
+                placeholder="Example: Which skills should I learn in my second year for backend roles?"><%= question %></textarea>
+      <div class="asst-form-meta">
+        <span class="apt-muted"><span id="asst-count">0</span> / 1000</span>
+        <span class="apt-muted"><%= usage.remaining %> of <%= usage.limit %> questions left today</span>
+      </div>
+    </div>
+    <div class="asst-examples asst-js-only" aria-label="Example questions">
+      <% examples.forEach((example) => { %>
+        <button type="button" class="asst-example" data-question="<%= example %>"><%= example %></button>
+      <% }); %>
+    </div>
+    <button type="submit" class="btn btn-primary apt-btn" id="asst-submit"<%= usage.remaining === 0 ? " disabled" : "" %>>
+      <%- include("../partials/icon", { name: "brain", size: 18 }) %> <span>Ask</span>
+    </button>
+  </form>
+
+  <section aria-labelledby="history-title">
+    <div class="apt-section-title">
+      <h2 id="history-title">Your questions</h2>
+      <span class="apt-muted">Latest 20</span>
+    </div>
+    <% if (messages.length === 0) { %>
+      <div class="apt-card apt-empty">
+        <%- include("../partials/icon", { name: "brain", size: 32 }) %>
+        <span>No questions yet. Try one of the examples above.</span>
+      </div>
+    <% } %>
+    <div class="asst-list">
+      <% messages.forEach((m, i) => { %>
+        <article class="apt-card asst-item"<% if (i === 0) { %> id="latest"<% } %>>
+          <p class="asst-question"><%= m.question %></p>
+          <div class="asst-answer"><%= m.answer %></div>
+          <p class="asst-meta">AI-generated &middot; <%= m.dateText %></p>
+        </article>
+      <% }); %>
+    </div>
+  </section>
+</div>
+
+<script src="/js/assistant.js" defer></script>
+<%- include("../partials/appEnd") %>
+<%- include("../partials/footer") %>

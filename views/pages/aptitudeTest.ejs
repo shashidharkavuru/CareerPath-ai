@@ -1,0 +1,103 @@
+<%- include("../partials/head") %>
+<%#
+  Exam layout: no navbar or sidebar. Works without JavaScript (all questions
+  stacked, one Submit button). public/js/aptitudeTest.js upgrades it to one
+  question at a time with a timer, palette and confirm dialog.
+%>
+<div class="exam">
+  <header class="exam-bar">
+    <div class="container exam-bar-inner">
+      <div class="exam-title">
+        <span class="exam-brand">CareerPath AI</span>
+        <strong><%= label %></strong>
+      </div>
+      <div class="exam-timer" id="exam-timer" data-seconds-left="<%= secondsLeft %>">
+        <%- include("../partials/icon", { name: "clock", size: 18 }) %>
+        <span id="exam-timer-text"><%= Math.floor(secondsLeft / 60) %>:<%= String(secondsLeft % 60).padStart(2, "0") %></span>
+        <span class="apt-sr-only">remaining</span>
+      </div>
+      <a href="/aptitude" class="btn btn-outline apt-btn-sm" title="Your timer keeps running">Exit</a>
+    </div>
+    <div class="exam-progress" aria-hidden="true"><div class="exam-progress-bar" id="exam-progress-bar"></div></div>
+  </header>
+
+  <main class="container exam-main">
+    <form id="exam-form" class="exam-layout" method="POST"
+          action="/aptitude/attempts/<%= attemptId %>/submit" data-attempt-id="<%= attemptId %>">
+      <div class="exam-questions">
+        <% questions.forEach((q, i) => { %>
+          <fieldset class="apt-card exam-question" id="question-<%= i %>" data-index="<%= i %>">
+            <legend class="apt-sr-only">Question <%= q.number %> of <%= questions.length %></legend>
+            <div class="exam-q-head" aria-hidden="true">
+              <span class="exam-q-number">Question <%= q.number %> <span>of <%= questions.length %></span></span>
+              <span class="exam-q-tags">
+                <span class="apt-pill exam-topic"><%= q.topic %></span>
+                <span class="apt-pill exam-difficulty is-<%= q.difficulty %>"><%= q.difficulty %></span>
+              </span>
+            </div>
+            <p class="exam-q-text"><%= q.text %></p>
+            <div class="exam-options">
+              <% q.options.forEach((option, k) => { %>
+                <label class="exam-option">
+                  <input type="radio" name="<%= q.name %>" value="<%= k %>">
+                  <span class="exam-option-letter" aria-hidden="true"><%= "ABCD"[k] %></span>
+                  <span class="exam-option-text"><%= option %></span>
+                </label>
+              <% }); %>
+            </div>
+          </fieldset>
+        <% }); %>
+
+        <div class="exam-nav">
+          <button type="button" class="btn btn-outline apt-btn exam-js-only" id="exam-prev">
+            <%- include("../partials/icon", { name: "chevron-left", size: 18 }) %> Previous
+          </button>
+          <button type="button" class="btn btn-primary apt-btn exam-js-only" id="exam-next">
+            Next <%- include("../partials/icon", { name: "chevron-right", size: 18 }) %>
+          </button>
+          <button type="submit" class="btn btn-primary apt-btn exam-js-only exam-nav-submit">Submit</button>
+        </div>
+      </div>
+
+      <aside class="apt-card exam-palette" aria-label="Question navigator">
+        <div class="exam-palette-head">
+          <h2>Questions</h2>
+          <span class="apt-muted"><span id="exam-answered-count">0</span> of <%= questions.length %> answered</span>
+        </div>
+        <div class="exam-palette-grid exam-js-only">
+          <% questions.forEach((q, i) => { %>
+            <button type="button" class="exam-dot" data-goto="<%= i %>" aria-label="Go to question <%= q.number %>"><%= q.number %></button>
+          <% }); %>
+        </div>
+        <div class="exam-legend exam-js-only" aria-hidden="true">
+          <span><i class="exam-dot is-answered"></i> Answered</span>
+          <span><i class="exam-dot"></i> Not answered</span>
+        </div>
+        <button type="submit" class="btn btn-primary apt-btn exam-submit">
+          <%- include("../partials/icon", { name: "check", size: 18 }) %> Submit test
+        </button>
+      </aside>
+    </form>
+  </main>
+
+  <dialog id="exam-confirm" class="exam-dialog" aria-labelledby="exam-confirm-title">
+    <h2 id="exam-confirm-title">Submit your test?</h2>
+    <p id="exam-confirm-text">You cannot change your answers after submitting.</p>
+    <div class="exam-dialog-actions">
+      <button type="button" class="btn btn-outline" id="exam-cancel">Keep working</button>
+      <button type="button" class="btn btn-primary" id="exam-confirm-submit">Submit now</button>
+    </div>
+  </dialog>
+
+  <div class="exam-overlay" id="exam-overlay" hidden>
+    <div class="apt-card">
+      <%- include("../partials/icon", { name: "clock", size: 32 }) %>
+      <p id="exam-overlay-text">Time is up. Submitting your answers...</p>
+    </div>
+  </div>
+  <p class="apt-sr-only" id="exam-announcer" aria-live="polite"></p>
+</div>
+
+<script src="/js/aptitudeTest.js" defer></script>
+</body>
+</html>

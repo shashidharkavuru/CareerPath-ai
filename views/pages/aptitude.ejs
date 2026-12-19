@@ -1,0 +1,136 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+<%- include("../partials/appStart") %>
+
+<div class="apt-page">
+  <header class="apt-header">
+    <div>
+      <h1>Aptitude practice</h1>
+      <p>Timed tests across 10 placement topics. Scored on the server, with an explanation for every answer.</p>
+    </div>
+    <a href="/aptitude/history" class="btn btn-outline apt-btn">
+      <%- include("../partials/icon", { name: "chart", size: 18 }) %> Performance history
+    </a>
+  </header>
+
+  <% if (notice) { %>
+    <div class="alert alert-error" role="alert"><%= notice %></div>
+  <% } %>
+
+  <% if (active) { %>
+    <div class="apt-banner" role="status">
+      <%- include("../partials/icon", { name: "clock", size: 20 }) %>
+      <span>
+        Your <strong><%= active.label %></strong> is still in progress &middot;
+        <%= activeSecondsLeft >= 60 ? "about " + Math.ceil(activeSecondsLeft / 60) + " min left" : "less than a minute left" %>
+      </span>
+      <a href="/aptitude/attempts/<%= active.id %>" class="btn btn-primary">Resume test</a>
+    </div>
+  <% } %>
+
+  <section class="apt-hero" aria-labelledby="mixed-title">
+    <div>
+      <span class="apt-eyebrow">Recommended</span>
+      <h2 id="mixed-title">Mixed test</h2>
+      <p>Random questions from all 10 topics, like a real placement round.</p>
+      <div class="apt-hero-meta">
+        <span><%- include("../partials/icon", { name: "target", size: 18 }) %> <%= mixedCount %> questions</span>
+        <span><%- include("../partials/icon", { name: "clock", size: 18 }) %> <%= (mixedCount * secondsPerQuestion) / 60 %> minutes</span>
+        <span><%- include("../partials/icon", { name: "shuffle", size: 18 }) %> New mix every time</span>
+      </div>
+    </div>
+    <form method="POST" action="/aptitude/start">
+      <input type="hidden" name="topic" value="mixed">
+      <button type="submit" class="btn btn-lg apt-btn apt-btn-light">
+        <%- include("../partials/icon", { name: "play", size: 18 }) %> Start mixed test
+      </button>
+      <% if (active) { %><p class="apt-hero-note">Starting a new test ends the one in progress.</p><% } %>
+    </form>
+  </section>
+
+  <%
+    const statCards = [
+      { label: "Tests taken", value: summary.testsTaken, suffix: "", icon: "check", tone: "" },
+      { label: "Average score", value: summary.averageScore, suffix: "%", icon: "chart", tone: "is-cyan" },
+      { label: "Best score", value: summary.bestScore, suffix: "%", icon: "trending", tone: "is-violet" },
+      { label: "Accuracy", value: summary.accuracy, suffix: "%", icon: "target", tone: "is-green" },
+    ];
+  %>
+  <section class="apt-stats" aria-label="Your aptitude statistics">
+    <% statCards.forEach((stat) => { %>
+      <div class="apt-card apt-stat">
+        <span class="apt-stat-icon <%= stat.tone %>"><%- include("../partials/icon", { name: stat.icon, size: 22 }) %></span>
+        <div>
+          <div class="apt-stat-value"><%= stat.value === null ? "--" : stat.value + stat.suffix %></div>
+          <div class="apt-stat-label"><%= stat.label %></div>
+        </div>
+      </div>
+    <% }); %>
+  </section>
+
+  <section aria-labelledby="topics-title">
+    <div class="apt-section-title">
+      <h2 id="topics-title">Topic tests</h2>
+      <span class="apt-muted">Each test: <%= topicCount %> questions &middot; <%= (topicCount * secondsPerQuestion) / 60 %> minutes each</span>
+    </div>
+    <div class="apt-topic-grid">
+      <% topics.forEach((topic) => { %>
+        <article class="apt-card apt-topic apt-hover">
+          <span class="apt-topic-icon"><%- include("../partials/icon", { name: topic.icon, size: 22 }) %></span>
+          <div class="apt-topic-body">
+            <h3><%= topic.label %></h3>
+            <div class="apt-topic-meta apt-diff" aria-label="<%= topic.count %> questions by difficulty">
+              <% if (topic.easy) { %><span class="is-easy"><%= topic.easy %> Easy</span><% } %>
+              <% if (topic.medium) { %><span class="is-medium"><%= topic.medium %> Medium</span><% } %>
+              <% if (topic.hard) { %><span class="is-hard"><%= topic.hard %> Hard</span><% } %>
+            </div>
+            <span class="apt-best"><% if (topic.best === null) { %>Not attempted yet<% } else { %>Best score <strong><%= topic.best %>%</strong><% } %></span>
+          </div>
+          <form method="POST" action="/aptitude/start">
+            <input type="hidden" name="topic" value="<%= topic.value %>">
+            <button type="submit" class="btn btn-primary apt-btn-sm" aria-label="Start <%= topic.label %> test"<%= topic.count === 0 ? " disabled" : "" %>>Start</button>
+          </form>
+        </article>
+      <% }); %>
+    </div>
+  </section>
+
+  <section class="apt-card" aria-labelledby="recent-title">
+    <div class="apt-section-title">
+      <h2 id="recent-title">Recent attempts</h2>
+      <% if (recent.length > 0) { %><a href="/aptitude/history" class="apt-link">View full history &rarr;</a><% } %>
+    </div>
+    <% if (recent.length === 0) { %>
+      <div class="apt-empty">
+        <%- include("../partials/icon", { name: "target", size: 32 }) %>
+        <span>No tests yet. Start with a mixed test to find your level.</span>
+      </div>
+    <% } else { %>
+      <div class="apt-table-wrap">
+        <table class="apt-table">
+          <thead>
+            <tr><th>Test</th><th>Score</th><th>Status</th><th>Date</th><th><span class="apt-sr-only">Review</span></th></tr>
+          </thead>
+          <tbody>
+            <% recent.forEach((attempt) => { %>
+              <tr>
+                <td><strong><%= attempt.label %></strong></td>
+                <td>
+                  <% if (attempt.status === "submitted") { %>
+                    <%= attempt.score %>/<%= attempt.total %> <span class="apt-muted">(<%= attempt.percent %>%)</span>
+                  <% } else { %>&ndash;<% } %>
+                </td>
+                <td><span class="apt-pill apt-status is-<%= attempt.status %>"><%= attempt.status === "submitted" ? "Submitted" : "Expired" %></span></td>
+                <td class="apt-muted"><%= attempt.date %></td>
+                <td class="apt-right"><a href="/aptitude/attempts/<%= attempt.id %>/results" class="apt-link">Review</a></td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </section>
+</div>
+
+<%- include("../partials/appEnd") %>
+<%- include("../partials/footer") %>

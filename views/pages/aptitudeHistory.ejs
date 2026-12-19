@@ -1,0 +1,158 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+<%- include("../partials/appStart") %>
+
+<div class="apt-page">
+  <header class="apt-header">
+    <div>
+      <a href="/aptitude" class="apt-link apt-back">&larr; Aptitude practice</a>
+      <h1>Performance history</h1>
+      <p>How your scores are changing, and which topics need more practice.</p>
+    </div>
+  </header>
+
+  <% if (attempts.length === 0) { %>
+    <div class="apt-card apt-empty">
+      <%- include("../partials/icon", { name: "chart", size: 32 }) %>
+      <span>No tests yet. Your graph and topic analysis appear after your first test.</span>
+      <a href="/aptitude" class="btn btn-primary">Take a test</a>
+    </div>
+  <% } else { %>
+
+  <%
+    const statCards = [
+      { label: "Tests taken", value: summary.testsTaken, suffix: "", icon: "check", tone: "" },
+      { label: "Average score", value: summary.averageScore, suffix: "%", icon: "chart", tone: "is-cyan" },
+      { label: "Best score", value: summary.bestScore, suffix: "%", icon: "trending", tone: "is-violet" },
+      { label: "Accuracy", value: summary.accuracy, suffix: "%", icon: "target", tone: "is-green" },
+    ];
+  %>
+  <section class="apt-stats" aria-label="Your aptitude statistics">
+    <% statCards.forEach((stat) => { %>
+      <div class="apt-card apt-stat">
+        <span class="apt-stat-icon <%= stat.tone %>"><%- include("../partials/icon", { name: stat.icon, size: 22 }) %></span>
+        <div>
+          <div class="apt-stat-value"><%= stat.value === null ? "--" : stat.value + stat.suffix %></div>
+          <div class="apt-stat-label"><%= stat.label %></div>
+        </div>
+      </div>
+    <% }); %>
+  </section>
+
+  <section class="apt-card" aria-labelledby="trend-title">
+    <div class="apt-section-title">
+      <h2 id="trend-title">Score trend</h2>
+      <span class="apt-muted">Last <%= chart.points.length %> submitted test<%= chart.points.length === 1 ? "" : "s" %></span>
+    </div>
+    <% if (chart.points.length === 0) { %>
+      <p class="apt-muted">Submit a test to start your graph.</p>
+    <% } else { %>
+      <svg class="hist-chart" viewBox="0 0 <%= chart.width %> <%= chart.height %>" role="img"
+           aria-label="Score trend: <%= chart.points.map((p) => p.percent + "%").join(", ") %>">
+        <% chart.gridLines.forEach((g) => { %>
+          <line class="hist-grid" x1="<%= chart.pad.left %>" x2="<%= chart.width - chart.pad.right %>" y1="<%= g.y %>" y2="<%= g.y %>"/>
+          <text class="hist-axis" x="<%= chart.pad.left - 8 %>" y="<%= g.y + 4 %>" text-anchor="end"><%= g.value %>%</text>
+        <% }); %>
+        <% if (chart.points.length > 1) { %>
+          <polyline class="hist-line" points="<%= chart.line %>"/>
+        <% } %>
+        <% chart.points.forEach((p) => { %>
+          <g class="hist-point">
+            <title>Test <%= p.number %> (<%= p.label %>): <%= p.percent %>%</title>
+            <circle class="hist-hit" cx="<%= p.x %>" cy="<%= p.y %>" r="14"/>
+            <circle class="hist-dot" cx="<%= p.x %>" cy="<%= p.y %>" r="5"/>
+          </g>
+          <text class="hist-axis" x="<%= p.x %>" y="<%= chart.height - 8 %>" text-anchor="middle"><%= p.number %></text>
+        <% }); %>
+      </svg>
+      <p class="hist-note">Hover a point to see the test. Numbers along the bottom are tests in order, oldest first.</p>
+      <% if (chart.points.length === 1) { %><p class="apt-muted">Take one more test to see a trend line.</p><% } %>
+    <% } %>
+  </section>
+
+  <div class="hist-grid-2">
+    <section class="apt-card" aria-labelledby="topic-title">
+      <div class="apt-section-title">
+        <h2 id="topic-title">Topic accuracy</h2>
+        <span class="apt-muted">Topic and mixed tests</span>
+      </div>
+      <ul class="hist-bars">
+        <% topics.forEach((t) => { %>
+          <li class="hist-bar-row">
+            <span class="hist-bar-label"><%= t.label %></span>
+            <span class="hist-bar-track" aria-hidden="true">
+              <span class="hist-bar-fill is-<%= t.verdict %>" style="width: <%= t.accuracy || 0 %>%"></span>
+            </span>
+            <span class="hist-bar-value">
+              <% if (t.accuracy === null) { %>No data<% } else { %><%= t.accuracy %>% <span>(<%= t.correct %>/<%= t.answered %>)</span><% } %>
+            </span>
+          </li>
+        <% }); %>
+      </ul>
+      <p class="hist-note">Green: strong (75%+). Red: needs practice (below 50%). Grey: fewer than 4 answers so far.</p>
+    </section>
+
+    <section class="apt-card hist-verdicts" aria-label="Strong and weak topics">
+      <div>
+        <h2 class="hist-verdict-title is-strong"><%- include("../partials/icon", { name: "trending", size: 18 }) %> Strong topics</h2>
+        <% if (strong.length === 0) { %>
+          <p class="apt-muted">None yet. A topic is strong at 75% accuracy or more.</p>
+        <% } else { %>
+          <ul class="hist-chips">
+            <% strong.forEach((t) => { %><li class="apt-pill is-easy"><%= t.label %> &middot; <%= t.accuracy %>%</li><% }); %>
+          </ul>
+        <% } %>
+      </div>
+      <div>
+        <h2 class="hist-verdict-title is-weak"><%- include("../partials/icon", { name: "target", size: 18 }) %> Needs practice</h2>
+        <% if (weak.length === 0) { %>
+          <p class="apt-muted">None right now. A topic needs practice below 50% accuracy.</p>
+        <% } else { %>
+          <ul class="hist-weak-list">
+            <% weak.forEach((t) => { %>
+              <li>
+                <span><strong><%= t.label %></strong> <span class="apt-muted"><%= t.accuracy %>%</span></span>
+                <form method="POST" action="/aptitude/start">
+                  <input type="hidden" name="topic" value="<%= t.value %>">
+                  <button type="submit" class="btn btn-outline apt-btn-sm" aria-label="Practise <%= t.label %>">Practise</button>
+                </form>
+              </li>
+            <% }); %>
+          </ul>
+        <% } %>
+      </div>
+      <p class="hist-note">A verdict needs at least 4 answered questions in a topic, so one lucky guess does not count.</p>
+    </section>
+  </div>
+
+  <section class="apt-card" aria-labelledby="attempts-title">
+    <div class="apt-section-title">
+      <h2 id="attempts-title">All attempts</h2>
+      <span class="apt-muted"><%= attempts.length %> total</span>
+    </div>
+    <div class="apt-table-wrap">
+      <table class="apt-table">
+        <thead>
+          <tr><th>Date</th><th>Test</th><th>Score</th><th>Accuracy</th><th>Time</th><th>Status</th><th><span class="apt-sr-only">Review</span></th></tr>
+        </thead>
+        <tbody>
+          <% attempts.forEach((a) => { %>
+            <tr>
+              <td class="apt-muted"><%= a.date %></td>
+              <td><strong><%= a.label %></strong></td>
+              <td><% if (a.status === "submitted") { %><%= a.score %>/<%= a.total %> <span class="apt-muted">(<%= a.percent %>%)</span><% } else { %>&ndash;<% } %></td>
+              <td><%= a.accuracy === null ? "--" : a.accuracy + "%" %></td>
+              <td><%= a.timeTaken || "--" %></td>
+              <td><span class="apt-pill apt-status is-<%= a.status %>"><%= a.status === "submitted" ? "Submitted" : "Expired" %></span></td>
+              <td class="apt-right"><a href="/aptitude/attempts/<%= a.id %>/results" class="apt-link">Review</a></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <% } %>
+</div>
+
+<%- include("../partials/appEnd") %>
+<%- include("../partials/footer") %>

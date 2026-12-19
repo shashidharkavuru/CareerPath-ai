@@ -4,6 +4,7 @@
 const { User } = require("../models/User");
 const { getRoadmapSummary } = require("../services/progressService");
 const { getCodingSummary } = require("../services/codingService");
+const { getAptitudeSummary } = require("../services/aptitudeStatsService");
 
 const PROFILE_FIELDS = ["college", "branch", "languages", "skills", "careerGoal"];
 
@@ -23,9 +24,10 @@ async function showDashboard(req, res) {
   }
 
   // Both summaries only need the user, so they run at the same time
-  const [roadmap, coding] = await Promise.all([
+  const [roadmap, coding, aptitude] = await Promise.all([
     getRoadmapSummary(user._id, user.year),
     getCodingSummary(user._id),
+    getAptitudeSummary(user._id),
   ]);
   const currentYearProgress = roadmap.years.find((entry) => entry.year === user.year) || null;
 
@@ -36,6 +38,7 @@ async function showDashboard(req, res) {
     profileTotal: PROFILE_FIELDS.length,
     roadmap,
     coding,
+    aptitude,
     currentYearProgress,
   });
 }

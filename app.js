@@ -13,6 +13,7 @@ const dashboardRoutes = require("./routes/dashboardRoutes");
 const profileRoutes = require("./routes/profileRoutes");
 const roadmapRoutes = require("./routes/roadmapRoutes");
 const codingRoutes = require("./routes/codingRoutes");
+const aptitudeRoutes = require("./routes/aptitudeRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -39,6 +40,7 @@ app.use("/", dashboardRoutes);
 app.use("/", profileRoutes);
 app.use("/roadmap", roadmapRoutes);
 app.use("/coding", codingRoutes);
+app.use("/aptitude", aptitudeRoutes);
 
 // ---------- 404: no route matched ----------
 app.use((req, res) => {

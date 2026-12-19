@@ -1,0 +1,12 @@
+<%# views/partials/aptitudeCard.ejs - dashboard card. Needs: aptitude = { testsTaken, averageScore, bestScore } %>
+<section class="card">
+  <span class="badge">Aptitude tests</span>
+  <% if (aptitude.testsTaken === 0) { %>
+    <p class="stat-value">--</p>
+    <p>No tests yet. A mixed test takes 10 minutes.</p>
+  <% } else { %>
+    <p class="stat-value"><%= aptitude.averageScore %>%</p>
+    <p>Average over <%= aptitude.testsTaken %> test<%= aptitude.testsTaken === 1 ? "" : "s" %> &middot; best <%= aptitude.bestScore %>%.</p>
+  <% } %>
+  <a href="/aptitude" class="card-link">Open aptitude practice &rarr;</a>
+</section>

@@ -1,0 +1,128 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+<%- include("../partials/appStart") %>
+
+<%
+  const RING_RADIUS = 52;
+  const ringLength = 2 * Math.PI * RING_RADIUS;
+  const ringFilled = (result.percent / 100) * ringLength;
+  let verdict = "Review the explanations below and try again.";
+  if (result.status === "expired") verdict = "This test was not scored.";
+  else if (result.percent >= 80) verdict = "Excellent work!";
+  else if (result.percent >= 60) verdict = "Good job. A little more practice and you are there.";
+  else if (result.percent >= 40) verdict = "Keep practising. Read the explanations for the ones you missed.";
+  const filters = [
+    { value: "all", label: "All", count: counts.correct + counts.wrong + counts.skipped },
+    { value: "wrong", label: "Wrong", count: counts.wrong },
+    { value: "skipped", label: "Skipped", count: counts.skipped },
+  ];
+%>
+<div class="apt-page">
+  <header class="apt-header">
+    <div>
+      <a href="/aptitude" class="apt-link apt-back">&larr; Aptitude practice</a>
+      <h1>Test results</h1>
+      <p><%= result.label %> &middot; <%= result.date %></p>
+    </div>
+  </header>
+
+  <% if (result.status === "expired") { %>
+    <div class="apt-banner apt-banner-warning" role="status">
+      <%- include("../partials/icon", { name: "alert", size: 20 }) %>
+      <span><strong>Time expired.</strong> This test was not submitted within the time limit, so it was not scored. The correct answers are below so you can still learn from them.</span>
+    </div>
+  <% } %>
+
+  <section class="apt-card res-summary" aria-label="Your score">
+    <div class="res-ring">
+      <svg viewBox="0 0 120 120" width="150" height="150" aria-hidden="true">
+        <circle class="res-ring-track" cx="60" cy="60" r="<%= RING_RADIUS %>"/>
+        <% if (result.percent > 0) { %>
+          <circle class="res-ring-fill" cx="60" cy="60" r="<%= RING_RADIUS %>"
+                  stroke-dasharray="<%= ringFilled.toFixed(1) %> <%= ringLength.toFixed(1) %>"/>
+        <% } %>
+      </svg>
+      <div class="res-ring-label">
+        <strong><%= result.percent %>%</strong>
+        <span><%= result.score %> / <%= result.total %></span>
+      </div>
+    </div>
+
+    <div class="res-details">
+      <h2><%= verdict %></h2>
+      <div class="res-stats">
+        <div class="res-stat is-correct"><strong><%= counts.correct %></strong><span>Correct</span></div>
+        <div class="res-stat is-wrong"><strong><%= counts.wrong %></strong><span>Wrong</span></div>
+        <div class="res-stat"><strong><%= counts.skipped %></strong><span>Skipped</span></div>
+        <div class="res-stat"><strong><%= result.accuracy === null ? "--" : result.accuracy + "%" %></strong><span>Accuracy</span></div>
+        <div class="res-stat"><strong><%= result.timeTaken || "--" %></strong><span>Time, of <%= result.timeLimit %></span></div>
+      </div>
+      <div class="res-actions">
+        <form method="POST" action="/aptitude/start">
+          <input type="hidden" name="topic" value="<%= result.topic %>">
+          <button type="submit" class="btn btn-primary apt-btn">
+            <%- include("../partials/icon", { name: "shuffle", size: 18 }) %> Retake test
+          </button>
+        </form>
+        <a href="/aptitude" class="btn btn-outline">Back to dashboard</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="review-title">
+    <div class="apt-section-title">
+      <h2 id="review-title">Answer review</h2>
+      <nav class="res-filters" aria-label="Filter questions">
+        <% filters.forEach((f) => { %>
+          <a href="?show=<%= f.value %>" class="res-filter<%= show === f.value ? " is-active" : "" %>"<% if (show === f.value) { %> aria-current="page"<% } %>>
+            <%= f.label %> <span><%= f.count %></span>
+          </a>
+        <% }); %>
+      </nav>
+    </div>
+
+    <% if (review.length === 0) { %>
+      <div class="apt-card apt-empty">
+        <%- include("../partials/icon", { name: "check", size: 32 }) %>
+        <span><%= show === "wrong" ? "No wrong answers in this test." : "No skipped questions in this test." %></span>
+      </div>
+    <% } %>
+
+    <div class="res-list">
+      <% review.forEach((item) => { %>
+        <article class="apt-card res-item is-<%= item.state %>">
+          <div class="exam-q-head">
+            <span class="exam-q-number">Question <%= item.number %></span>
+            <span class="exam-q-tags">
+              <span class="apt-pill exam-topic"><%= item.topic %></span>
+              <span class="apt-pill res-state is-<%= item.state %>">
+                <%- include("../partials/icon", { name: item.state === "correct" ? "check" : item.state === "wrong" ? "x" : "alert", size: 14 }) %>
+                <%= item.state === "correct" ? "Correct" : item.state === "wrong" ? "Wrong" : "Skipped" %>
+              </span>
+            </span>
+          </div>
+          <p class="res-question"><%= item.text %></p>
+          <ul class="res-options">
+            <% item.options.forEach((option, k) => {
+                 const isCorrect = k === item.correctIndex;
+                 const isPicked = k === item.selectedIndex; %>
+              <li class="res-option<%= isCorrect ? " is-correct" : "" %><%= isPicked && !isCorrect ? " is-wrong" : "" %>">
+                <span class="exam-option-letter" aria-hidden="true"><%= "ABCD"[k] %></span>
+                <span class="res-option-text"><%= option %></span>
+                <% if (isCorrect) { %><span class="res-tag is-correct"><%= isPicked ? "Your answer" : "Correct answer" %></span><% } %>
+                <% if (isPicked && !isCorrect) { %><span class="res-tag is-wrong">Your answer</span><% } %>
+              </li>
+            <% }); %>
+          </ul>
+          <div class="res-explanation">
+            <strong>Explanation</strong>
+            <p><%= item.explanation %></p>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </section>
+</div>
+
+<%- include("../partials/appEnd") %>
+<%- include("../partials/footer") %>

@@ -1,0 +1,1384 @@
+/* public/css/aptitude.css
+   Aptitude pages. Classes start with "apt-" so they never clash with style.css.
+   Colours come from the tokens in style.css :root. */
+
+/* ---------- Shared ---------- */
+.icon {
+  flex-shrink: 0;
+}
+
+/* Lets wide content (tables) scroll inside its box instead of stretching the page */
+.app-main {
+  min-width: 0;
+}
+
+.apt-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* never wider than the screen */
+  gap: 24px;
+}
+
+.apt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.apt-header h1 {
+  font-size: clamp(1.6rem, 2.5vw, 2rem);
+  color: var(--navy-900);
+  letter-spacing: -0.02em;
+}
+
+.apt-header p {
+  margin-top: 6px;
+  max-width: 52ch;
+  color: var(--muted);
+}
+
+.apt-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.apt-hover {
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.apt-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  border-color: #c7d2fe;
+}
+
+.apt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.apt-btn-sm {
+  padding: 7px 14px;
+  font-size: 0.875rem;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.apt-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.apt-section-title h2 {
+  font-size: 1.15rem;
+  color: var(--navy-900);
+}
+
+.apt-muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.apt-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--blue-600);
+  text-decoration: none;
+}
+
+.apt-link:hover {
+  text-decoration: underline;
+}
+
+/* Text for screen readers only */
+.apt-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Resume banner ---------- */
+.apt-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border: 1px solid #a5f3fc;
+  border-radius: var(--radius);
+  background: var(--cyan-50);
+  color: #155e75;
+}
+
+.apt-banner .btn {
+  margin-left: auto;
+}
+
+/* ---------- Mixed test hero ---------- */
+.apt-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 32px;
+  border-radius: var(--radius);
+  background: var(--navy-900);
+  color: #ffffff;
+}
+
+/* One soft glow, not a full gradient */
+.apt-hero::after {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(79, 70, 229, 0.45), transparent 70%);
+  pointer-events: none;
+}
+
+.apt-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.apt-eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.15);
+  color: #67e8f9;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.apt-hero h2 {
+  font-size: 1.6rem;
+  color: #ffffff;
+}
+
+.apt-hero p {
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.apt-hero-meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.apt-hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.apt-hero-meta .icon {
+  color: #67e8f9;
+}
+
+.apt-btn-light {
+  background: #ffffff;
+  color: var(--navy-900);
+}
+
+.apt-btn-light:hover {
+  background: #e0e7ff;
+  color: var(--navy-900);
+}
+
+.apt-hero-note {
+  max-width: 220px;
+  margin: 8px auto 0;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.65);
+  text-align: center;
+}
+
+/* ---------- Statistic cards ---------- */
+.apt-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+}
+
+.apt-stat {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+}
+
+.apt-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--blue-50);
+  color: var(--blue-600);
+}
+
+.apt-stat-icon.is-cyan {
+  background: var(--cyan-50);
+  color: var(--cyan-600);
+}
+
+.apt-stat-icon.is-violet {
+  background: var(--violet-50);
+  color: var(--violet-600);
+}
+
+.apt-stat-icon.is-green {
+  background: var(--success-50);
+  color: var(--success);
+}
+
+.apt-stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--navy-900);
+}
+
+.apt-stat-label {
+  margin-top: 2px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---------- Topic cards ---------- */
+/* Two columns of wide cards: 10 topics = 5 even rows, no lonely last card */
+.apt-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+  gap: 14px;
+}
+
+.apt-topic {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+.apt-topic-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--blue-50);
+  color: var(--blue-600);
+}
+
+.apt-topic-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.apt-topic h3 {
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--navy-900);
+}
+
+.apt-topic-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.apt-diff span,
+.apt-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.is-easy {
+  background: var(--success-50);
+  color: #15803d;
+}
+
+.is-medium {
+  background: var(--warning-50);
+  color: var(--warning);
+}
+
+.is-hard {
+  background: var(--danger-50);
+  color: #b91c1c;
+}
+
+.apt-best {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.apt-best strong {
+  color: var(--navy-900);
+}
+
+/* ---------- Attempts table ---------- */
+.apt-table-wrap {
+  position: relative; /* keeps the hidden "Review" label inside the scroll box */
+  overflow-x: auto;
+}
+
+.apt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.apt-table th {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.apt-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.apt-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.apt-table tbody tr:hover {
+  background: var(--bg);
+}
+
+.apt-right {
+  text-align: right;
+}
+
+.apt-status.is-submitted {
+  background: var(--success-50);
+  color: #15803d;
+}
+
+.apt-status.is-expired {
+  background: #f1f5f9;
+  color: var(--muted);
+}
+
+.apt-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.apt-empty .icon {
+  color: var(--blue-600);
+}
+
+/* ---------- Small screens and motion ---------- */
+@media (max-width: 600px) {
+  .apt-hero {
+    padding: 24px;
+  }
+
+  .apt-hero form,
+  .apt-hero .btn {
+    width: 100%;
+  }
+
+  .apt-banner .btn {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apt-hover,
+  .apt-hover:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ================= Test (exam) page ================= */
+.exam {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.exam-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.exam-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.exam-title {
+  display: grid;
+  min-width: 0;
+}
+
+.exam-brand {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.exam-title strong {
+  overflow: hidden;
+  font-size: 1.05rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--navy-900);
+}
+
+.exam-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid #a5f3fc;
+  border-radius: 999px;
+  background: var(--cyan-50);
+  color: #155e75;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums; /* digits do not jump as they change */
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.exam-timer.is-warning {
+  border-color: #fecaca;
+  background: var(--danger-50);
+  color: var(--danger);
+  animation: exam-pulse 1s ease-in-out infinite;
+}
+
+@keyframes exam-pulse {
+  50% {
+    box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.12);
+  }
+}
+
+.exam-progress {
+  height: 4px;
+  background: var(--border);
+}
+
+.exam-progress-bar {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue-600), var(--cyan-600));
+  transition: width 300ms ease;
+}
+
+.exam-main {
+  padding-top: 28px;
+  padding-bottom: 48px;
+}
+
+.exam-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 24px;
+  align-items: start;
+}
+
+.exam-questions {
+  display: grid;
+  gap: 16px;
+}
+
+.exam-question {
+  min-width: 0;
+  margin: 0;
+  padding: 28px;
+}
+
+/* With JavaScript: only the current question is visible */
+.exam-layout.is-enhanced .exam-question {
+  display: none;
+}
+
+.exam-layout.is-enhanced .exam-question.is-current {
+  display: block;
+}
+
+/* Without JavaScript: hide controls that need it */
+.exam-layout:not(.is-enhanced) .exam-js-only {
+  display: none;
+}
+
+.exam-q-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.exam-q-number {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--blue-600);
+}
+
+.exam-q-number span {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.exam-q-tags {
+  display: flex;
+  gap: 6px;
+}
+
+.exam-difficulty {
+  text-transform: capitalize;
+}
+
+.exam-topic {
+  background: #f1f5f9;
+  color: var(--navy-800);
+}
+
+.exam-q-text {
+  margin-bottom: 22px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--navy-900);
+}
+
+.exam-options {
+  display: grid;
+  gap: 12px;
+}
+
+/* Each option is a real radio button inside a card-like label */
+.exam-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.exam-option:hover {
+  border-color: #a5b4fc;
+  background: #fafaff;
+}
+
+/* The radio stays in the page for keyboards and screen readers, just invisible */
+.exam-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.exam-option-letter {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  transition: all var(--transition);
+}
+
+.exam-option-text {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.exam-option:has(input:checked) {
+  border-color: var(--blue-600);
+  background: var(--blue-50);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.exam-option:has(input:checked) .exam-option-letter {
+  border-color: var(--blue-600);
+  background: var(--blue-600);
+  color: #ffffff;
+}
+
+.exam-option:has(input:focus-visible) {
+  outline: 3px solid #a5b4fc;
+  outline-offset: 2px;
+}
+
+.exam-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.exam-nav .btn {
+  min-width: 130px;
+}
+
+/* Desktop: Submit lives in the palette. Phones: also in the bottom bar. */
+.exam-nav .exam-nav-submit {
+  display: none;
+}
+
+/* ---- Question palette ---- */
+.exam-palette {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 18px;
+  padding: 20px;
+}
+
+.exam-palette-head {
+  display: grid;
+  gap: 2px;
+}
+
+.exam-palette-head h2 {
+  font-size: 1rem;
+  color: var(--navy-900);
+}
+
+.exam-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.exam-dot {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  font: inherit;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.exam-dot:hover {
+  border-color: #a5b4fc;
+}
+
+.exam-dot.is-answered {
+  border-color: var(--blue-600);
+  background: var(--blue-600);
+  color: #ffffff;
+}
+
+.exam-dot.is-current {
+  box-shadow: 0 0 0 3px #c7d2fe;
+}
+
+.exam-legend {
+  display: flex;
+  gap: 14px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.exam-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.exam-legend .exam-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.exam-submit {
+  width: 100%;
+}
+
+/* ---- Confirm dialog and time-up overlay ---- */
+.exam-dialog {
+  width: min(440px, calc(100% - 32px));
+  margin: auto;
+  padding: 28px;
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+
+.exam-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.exam-dialog h2 {
+  font-size: 1.2rem;
+  color: var(--navy-900);
+}
+
+.exam-dialog p {
+  margin: 10px 0 22px;
+  color: var(--muted);
+}
+
+.exam-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.exam-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.exam-overlay[hidden] {
+  display: none;
+}
+
+.exam-overlay .apt-card {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  color: var(--navy-900);
+  text-align: center;
+}
+
+/* ---- Exam page on tablets and phones ---- */
+@media (max-width: 860px) {
+  .exam-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Palette moves above the question as a compact strip */
+  .exam-palette {
+    position: static;
+    order: -1;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  /* All 10 numbers fit on one row of a phone */
+  .exam-palette-grid {
+    grid-template-columns: repeat(auto-fill, minmax(26px, 1fr));
+    gap: 4px;
+  }
+
+  .exam-dot {
+    height: 34px;
+  }
+
+  .exam-legend,
+  .exam-layout.is-enhanced .exam-palette .exam-submit {
+    display: none;
+  }
+
+  .exam-nav {
+    position: sticky;
+    bottom: 0;
+    padding: 12px 0;
+    background: var(--bg);
+  }
+
+  .exam-layout.is-enhanced .exam-nav .exam-nav-submit {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .exam-brand {
+    display: none;
+  }
+
+  .exam-question {
+    padding: 20px;
+  }
+
+  .exam-q-text {
+    font-size: 1.08rem;
+  }
+
+  .exam-nav .btn {
+    min-width: 0;
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exam-timer.is-warning {
+    animation: none;
+  }
+}
+
+/* ================= Results page ================= */
+.apt-back {
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.apt-banner-warning {
+  border-color: #fde68a;
+  background: var(--warning-50);
+  color: #92400e;
+}
+
+.res-summary {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  flex-wrap: wrap;
+  padding: 32px;
+}
+
+.res-ring {
+  position: relative;
+  flex-shrink: 0;
+  width: 150px;
+  height: 150px;
+}
+
+.res-ring svg {
+  transform: rotate(-90deg); /* start the ring at 12 o'clock */
+}
+
+.res-ring-track,
+.res-ring-fill {
+  fill: none;
+  stroke-width: 12;
+}
+
+.res-ring-track {
+  stroke: var(--blue-50);
+}
+
+.res-ring-fill {
+  stroke: var(--blue-600);
+  stroke-linecap: round;
+}
+
+.res-ring-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.res-ring-label strong {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--navy-900);
+}
+
+.res-ring-label span {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.res-details {
+  display: grid;
+  flex: 1;
+  gap: 18px;
+  min-width: min(100%, 320px);
+}
+
+.res-details h2 {
+  font-size: 1.25rem;
+  color: var(--navy-900);
+}
+
+.res-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 10px;
+}
+
+.res-stat {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.res-stat strong {
+  font-size: 1.3rem;
+  color: var(--navy-900);
+}
+
+.res-stat span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.res-stat.is-correct strong {
+  color: var(--success);
+}
+
+.res-stat.is-wrong strong {
+  color: var(--danger);
+}
+
+.res-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ---- Review filters (plain links: work without JavaScript) ---- */
+.res-filters {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.res-filter {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.res-filter span {
+  margin-left: 4px;
+  opacity: 0.7;
+}
+
+.res-filter:hover {
+  color: var(--navy-900);
+}
+
+.res-filter.is-active {
+  background: var(--navy-900);
+  color: #ffffff;
+}
+
+.res-list {
+  display: grid;
+  gap: 14px;
+}
+
+.res-item {
+  border-left: 4px solid var(--border);
+}
+
+.res-item.is-correct {
+  border-left-color: var(--success);
+}
+
+.res-item.is-wrong {
+  border-left-color: var(--danger);
+}
+
+.res-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.res-state.is-correct {
+  background: var(--success-50);
+  color: #15803d;
+}
+
+.res-state.is-wrong {
+  background: var(--danger-50);
+  color: #b91c1c;
+}
+
+.res-state.is-skipped {
+  background: #f1f5f9;
+  color: var(--muted);
+}
+
+.res-question {
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--navy-900);
+}
+
+.res-options {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+  list-style: none;
+}
+
+.res-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+}
+
+.res-option-text {
+  flex: 1;
+}
+
+.res-option.is-correct {
+  border-color: #86efac;
+  background: var(--success-50);
+}
+
+.res-option.is-correct .exam-option-letter {
+  border-color: var(--success);
+  background: var(--success);
+  color: #ffffff;
+}
+
+.res-option.is-wrong {
+  border-color: #fca5a5;
+  background: var(--danger-50);
+}
+
+.res-option.is-wrong .exam-option-letter {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.res-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.res-tag.is-correct {
+  color: #15803d;
+}
+
+.res-tag.is-wrong {
+  color: #b91c1c;
+}
+
+.res-explanation {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--blue-50);
+}
+
+.res-explanation strong {
+  font-size: 0.85rem;
+  color: var(--blue-700);
+}
+
+.res-explanation p {
+  margin-top: 4px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  .res-summary {
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .res-filters {
+    width: 100%;
+  }
+
+  .res-filter {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+/* ================= History page ================= */
+.hist-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hist-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.hist-axis {
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+.hist-line {
+  fill: none;
+  stroke: var(--blue-600);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.hist-dot {
+  fill: var(--blue-600);
+  stroke: var(--surface); /* 2px ring keeps dots readable on the line */
+  stroke-width: 2;
+  transition: r var(--transition);
+}
+
+.hist-hit {
+  fill: transparent; /* bigger invisible target makes hovering easy */
+}
+
+.hist-point:hover .hist-dot {
+  r: 7;
+}
+
+.hist-note {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.hist-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.hist-bars {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+}
+
+
+/* ================= History page ================= */
+.hist-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hist-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.hist-axis {
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+.hist-line {
+  fill: none;
+  stroke: var(--blue-600);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.hist-dot {
+  fill: var(--blue-600);
+  stroke: var(--surface); /* 2px ring keeps dots readable on the line */
+  stroke-width: 2;
+  transition: r var(--transition);
+}
+
+.hist-hit {
+  fill: transparent; /* bigger invisible target makes hovering easy */
+}
+
+.hist-point:hover .hist-dot {
+  r: 7;
+}
+
+.hist-note {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.hist-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.hist-bars {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+}
+
+.hist-bar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.88rem;
+}
+
+.hist-bar-label {
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.hist-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+
+.hist-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--blue-600);
+}
+
+.hist-bar-fill.is-strong {
+  background: var(--success);
+}
+
+.hist-bar-fill.is-weak {
+  background: var(--danger);
+}
+
+.hist-bar-fill.is-not-enough {
+  background: #cbd5e1;
+}
+
+.hist-bar-value {
+  min-width: 92px;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--navy-900);
+}
+
+.hist-bar-value span {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.hist-verdicts {
+  display: grid;
+  gap: 22px;
+}
+
+.hist-verdict-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 1rem;
+  color: var(--navy-900);
+}
+
+.hist-verdict-title.is-strong .icon {
+  color: var(--success);
+}
+
+.hist-verdict-title.is-weak .icon {
+  color: var(--danger);
+}
+
+.hist-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  list-style: none;
+}
+
+.hist-chips .apt-pill {
+  padding: 5px 12px;
+  font-size: 0.82rem;
+}
+
+.hist-weak-list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+
+.hist-weak-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--danger-50);
+}

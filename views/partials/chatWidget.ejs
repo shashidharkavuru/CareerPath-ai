@@ -1,0 +1,36 @@
+<%# Floating AI chat (bottom-right). Without JavaScript the button is a plain link to /assistant. %>
+<div class="chat-widget">
+  <section class="chat-panel" id="chat-panel" role="dialog" aria-labelledby="chat-title" hidden>
+    <header class="chat-head">
+      <span class="chat-head-logo"><%- include("chatLogo", { size: 22 }) %></span>
+      <div class="chat-head-text">
+        <h2 id="chat-title">AI Career Assistant</h2>
+        <p>Powered by Google Gemini</p>
+      </div>
+      <button type="button" class="chat-icon-btn" id="chat-close" aria-label="Close chat">
+        <%- include("icon", { name: "x", size: 18 }) %>
+      </button>
+    </header>
+
+    <div class="chat-body" id="chat-body" aria-live="polite">
+      <div class="chat-msg chat-ai">Hi! Ask me about skills, projects, internships or interview preparation.</div>
+    </div>
+
+    <p class="chat-note">AI answers can contain mistakes<span id="chat-left"></span></p>
+
+    <form class="chat-form" id="chat-form" method="POST" action="/assistant">
+      <label for="chat-input" class="apt-sr-only">Your question</label>
+      <textarea id="chat-input" name="question" rows="2" maxlength="1000" placeholder="Type your question..."></textarea>
+      <button type="submit" class="chat-send" id="chat-send" aria-label="Send question">
+        <%- include("icon", { name: "send", size: 18 }) %>
+      </button>
+    </form>
+    <a class="chat-history" href="/assistant">See all past answers</a>
+  </section>
+
+  <a class="chat-fab" id="chat-fab" href="/assistant" aria-label="Open AI Career Assistant" aria-expanded="false" aria-controls="chat-panel">
+    <span class="chat-fab-open"><%- include("chatLogo", { size: 30 }) %></span>
+    <span class="chat-fab-close"><%- include("icon", { name: "x", size: 26 }) %></span>
+  </a>
+</div>
+<script src="/js/chatWidget.js" defer></script>

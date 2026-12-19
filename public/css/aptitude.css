@@ -1637,3 +1637,240 @@
   font-size: 0.78rem;
   color: var(--muted);
 }
+
+/* ===================== Floating AI chat widget ===================== */
+.chat-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue-600), var(--violet-600));
+  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.35);
+  transition: transform var(--transition);
+}
+
+.chat-fab:hover {
+  transform: scale(1.06);
+}
+
+.chat-fab:focus-visible {
+  outline: 3px solid var(--cyan-600);
+  outline-offset: 3px;
+}
+
+.chat-fab-close,
+.chat-fab.is-open .chat-fab-open {
+  display: none;
+}
+
+.chat-fab.is-open .chat-fab-close {
+  display: flex;
+}
+
+.chat-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 96px;
+  z-index: 1000;
+  width: 380px;
+  height: min(540px, calc(100vh - 120px));
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.chat-panel[hidden] {
+  display: none; /* our display:flex would otherwise beat the hidden attribute */
+}
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue-600), var(--violet-600));
+}
+
+.chat-head-logo {
+  display: flex;
+  padding: 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.chat-head-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-head h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.chat-head p {
+  margin: 0;
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.chat-icon-btn {
+  display: flex;
+  padding: 6px;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+}
+
+.chat-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.chat-body {
+  position: relative; /* so offsetTop of a bubble is measured from here */
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: var(--bg);
+}
+
+.chat-msg {
+  max-width: 85%;
+  padding: 9px 12px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  white-space: pre-wrap; /* keep the line breaks in the AI's plain-text answer */
+  overflow-wrap: anywhere;
+}
+
+.chat-ai {
+  align-self: flex-start;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-bottom-left-radius: 4px;
+}
+
+.chat-user {
+  align-self: flex-end;
+  color: #fff;
+  background: var(--blue-600);
+  border-bottom-right-radius: 4px;
+}
+
+.chat-error {
+  align-self: stretch;
+  max-width: none;
+  color: var(--danger);
+  background: var(--danger-50);
+  font-size: 0.85rem;
+}
+
+.chat-ai.is-thinking {
+  color: var(--violet-600);
+  font-style: italic;
+}
+
+.chat-note {
+  margin: 0;
+  padding: 6px 14px 0;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.chat-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 8px 14px;
+}
+
+.chat-form textarea {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.chat-form textarea:focus {
+  outline: 2px solid var(--blue-600);
+  border-color: transparent;
+}
+
+.chat-send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  background: var(--blue-600);
+  cursor: pointer;
+}
+
+.chat-send:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.chat-history {
+  padding: 0 14px 12px;
+  font-size: 0.8rem;
+  color: var(--blue-600);
+}
+
+/* Phones: the panel fills the screen */
+@media (max-width: 560px) {
+  .chat-panel {
+    inset: 0;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+  }
+
+  .chat-fab {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .chat-fab.is-open {
+    display: none; /* the panel's own close button is used instead */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-fab {
+    transition: none;
+  }
+}
+
+@media print {
+  .chat-widget {
+    display: none;
+  }
+}

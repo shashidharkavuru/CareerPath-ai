@@ -30,6 +30,7 @@ async function renderPage(req, res, { status = 200, question = "", error = null 
   ]);
   return res.status(status).render("pages/assistant", {
     title: "AI Career Assistant",
+    hideChatWidget: true, // this page already is the assistant
     usage,
     examples: EXAMPLES,
     question,
@@ -50,12 +51,38 @@ async function askQuestion(req, res) {
 
   const result = await assistant.askAssistant(user, req.body.question);
   if (result.error) {
-    const [status, message] = ERRORS[result.error] || [500, "Something went wrong. Please try again."];
-    const text = result.error === "cooldown" ? `Please wait ${result.waitSeconds} seconds before asking again.` : message;
+    const [status, text] = errorFor(result);
     // Re-show the page with the typed question kept, so nothing is lost
     return renderPage(req, res, { status, question: req.body.question, error: text });
   }
   return res.redirect("/assistant#latest"); // PRG: refresh will not ask again
 }
 
-module.exports = { showAssistant, askQuestion, ERRORS };
+// Turns a service error into [HTTP status, message]. Shared by the page and the chat widget.
+function errorFor(result) {
+  const [status, message] = ERRORS[result.error] || [500, "Something went wrong. Please try again."];
+  const text = result.error === "cooldown" ? `Please wait ${result.waitSeconds} seconds before asking again.` : message;
+  return [status, text];
+}
+
+// GET /assistant/usage.json   (chat widget: "18 of 20 left today")
+async function usageJson(req, res) {
+  const usage = await assistant.getUsage(req.session.userId);
+  return res.json({ remaining: usage.remaining, limit: usage.limit });
+}
+
+// POST /assistant/ask.json   (chat widget; same limits and rules as the page)
+async function askQuestionJson(req, res) {
+  const user = await User.findById(req.session.userId).select("year branch careerGoal skills languages").lean();
+  if (!user) return res.status(401).json({ error: "Please log in again." });
+
+  const result = await assistant.askAssistant(user, req.body.question);
+  if (result.error) {
+    const [status, text] = errorFor(result);
+    return res.status(status).json({ error: text });
+  }
+  const usage = await assistant.getUsage(req.session.userId);
+  return res.json({ answer: result.message.answer, remaining: usage.remaining, limit: usage.limit });
+}
+
+module.exports = { showAssistant, askQuestion, usageJson, askQuestionJson, ERRORS };

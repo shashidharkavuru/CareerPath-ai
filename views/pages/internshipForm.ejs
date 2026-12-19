@@ -1,0 +1,71 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+<%- include("../partials/appStart") %>
+
+<div class="apt-page trk-form-page">
+  <header class="apt-header">
+    <div>
+      <a href="/internships" class="apt-link apt-back">&larr; Internship tracker</a>
+      <h1><%= id ? "Edit application" : "Add application" %></h1>
+    </div>
+  </header>
+
+  <%- include("../partials/trackerErrors") %>
+
+  <form method="POST" action="<%= id ? "/internships/" + id : "/internships" %>" class="apt-card trk-form" novalidate>
+    <div class="trk-form-row">
+      <div class="form-group">
+        <label for="company">Company</label>
+        <input id="company" name="company" value="<%= values.company || "" %>" maxlength="80" required>
+      </div>
+      <div class="form-group">
+        <label for="role">Role</label>
+        <input id="role" name="role" value="<%= values.role || "" %>" maxlength="80" placeholder="Software Engineering Intern" required>
+      </div>
+    </div>
+    <div class="trk-form-row">
+      <div class="form-group">
+        <label for="status">Stage</label>
+        <select id="status" name="status">
+          <% statuses.forEach((s) => { %>
+            <option value="<%= s.value %>"<%= values.status === s.value ? " selected" : "" %>><%= s.label %></option>
+          <% }); %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="source">Where you found it</label>
+        <select id="source" name="source">
+          <% sources.forEach((s) => { %>
+            <option value="<%= s.value %>"<%= (values.source || "other") === s.value ? " selected" : "" %>><%= s.label %></option>
+          <% }); %>
+        </select>
+      </div>
+    </div>
+    <div class="trk-form-row">
+      <div class="form-group">
+        <label for="appliedOn">Applied on <span class="trk-optional">(optional)</span></label>
+        <input id="appliedOn" name="appliedOn" type="date" value="<%= values.appliedOn || "" %>">
+      </div>
+      <div class="form-group">
+        <label for="deadline">Deadline <span class="trk-optional">(optional)</span></label>
+        <input id="deadline" name="deadline" type="date" value="<%= values.deadline || "" %>">
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="link">Link to the posting <span class="trk-optional">(optional)</span></label>
+      <input id="link" name="link" type="url" value="<%= values.link || "" %>" placeholder="https://...">
+      <p class="form-hint">Must start with https://</p>
+    </div>
+    <div class="form-group">
+      <label for="notes">Notes <span class="trk-optional">(optional)</span></label>
+      <textarea id="notes" name="notes" rows="4" maxlength="500" placeholder="Referral name, test format, interview date..."><%= values.notes || "" %></textarea>
+    </div>
+    <div class="trk-form-actions">
+      <button type="submit" class="btn btn-primary"><%= id ? "Save changes" : "Add application" %></button>
+      <a href="/internships" class="btn btn-outline">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<%- include("../partials/appEnd") %>
+<%- include("../partials/footer") %>

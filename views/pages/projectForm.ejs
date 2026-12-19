@@ -1,0 +1,73 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+<%- include("../partials/appStart") %>
+
+<div class="apt-page trk-form-page">
+  <header class="apt-header">
+    <div>
+      <a href="/projects" class="apt-link apt-back">&larr; My projects</a>
+      <h1><%= id ? "Edit project" : "New project" %></h1>
+    </div>
+  </header>
+
+  <%- include("../partials/trackerErrors") %>
+
+  <form method="POST" action="<%= id ? "/projects/" + id : "/projects" %>" class="apt-card trk-form" novalidate>
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input id="title" name="title" value="<%= values.title || "" %>" maxlength="80" required>
+    </div>
+    <div class="form-group">
+      <label for="description">Description <span class="trk-optional">(optional)</span></label>
+      <textarea id="description" name="description" rows="4" maxlength="500"><%= values.description || "" %></textarea>
+      <p class="form-hint">What does it do, and what did you learn? Up to 500 characters.</p>
+    </div>
+    <div class="trk-form-row">
+      <div class="form-group">
+        <label for="techStack">Tech stack <span class="trk-optional">(optional)</span></label>
+        <input id="techStack" name="techStack" value="<%= values.techStack || "" %>" placeholder="Node.js, Express, MongoDB">
+        <p class="form-hint">Separate with commas. Up to 10.</p>
+      </div>
+      <div class="form-group">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          <% statuses.forEach((s) => { %>
+            <option value="<%= s.value %>"<%= values.status === s.value ? " selected" : "" %>><%= s.label %></option>
+          <% }); %>
+        </select>
+      </div>
+    </div>
+    <div class="trk-form-row">
+      <div class="form-group">
+        <label for="githubUrl">GitHub link <span class="trk-optional">(optional)</span></label>
+        <input id="githubUrl" name="githubUrl" type="url" value="<%= values.githubUrl || "" %>" placeholder="https://github.com/...">
+      </div>
+      <div class="form-group">
+        <label for="liveUrl">Live link <span class="trk-optional">(optional)</span></label>
+        <input id="liveUrl" name="liveUrl" type="url" value="<%= values.liveUrl || "" %>" placeholder="https://...">
+      </div>
+    </div>
+    <p class="form-hint trk-form-note">Links must start with https://</p>
+    <div class="trk-form-actions">
+      <button type="submit" class="btn btn-primary"><%= id ? "Save changes" : "Add project" %></button>
+      <a href="/projects" class="btn btn-outline">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<%- include("../partials/appEnd") %>
+<%- include("../partials/footer") %>
+        <label for="liveUrl">Live link <span class="trk-optional">(optional)</span></label>
+        <input id="liveUrl" name="liveUrl" type="url" value="<%= values.liveUrl || "" %>" placeholder="https://...">
+      </div>
+    </div>
+    <p class="form-hint trk-form-note">Links must start with https://</p>
+    <div class="trk-form-actions">
+      <button type="submit" class="btn btn-primary"><%= id ? "Save changes" : "Add project" %></button>
+      <a href="/projects" class="btn btn-outline">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<%- include("../partials/appEnd") %>
+<%- include("../partials/footer") %>

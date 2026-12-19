@@ -1,0 +1,75 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+<%- include("../partials/appStart") %>
+
+<div class="apt-page">
+  <header class="apt-header">
+    <div>
+      <h1>Internship tracker</h1>
+      <p>Keep every application in one place: stage, deadline and notes.</p>
+    </div>
+    <a href="/internships/new" class="btn btn-primary">+ Add application</a>
+  </header>
+
+  <p class="trk-honesty">
+    <%- include("../partials/icon", { name: "alert", size: 16 }) %>
+    CareerPath AI does not list openings. Only applications you add yourself appear here.
+  </p>
+
+  <% if (notice) { %><div class="alert alert-success" role="status"><%= notice %></div><% } %>
+
+  <% if (total === 0) { %>
+    <div class="apt-card apt-empty">
+      <%- include("../partials/icon", { name: "briefcase", size: 32 }) %>
+      <span>No applications yet. Add the first internship you are applying to.</span>
+      <a href="/internships/new" class="btn btn-primary">Add an application</a>
+    </div>
+  <% } else { %>
+    <%- include("../partials/trackerFilters") %>
+
+    <section class="apt-card">
+      <% if (items.length === 0) { %>
+        <p class="apt-muted">No applications at this stage.</p>
+      <% } else { %>
+        <div class="apt-table-wrap">
+          <table class="apt-table trk-table">
+            <thead>
+              <tr><th>Company and role</th><th>Stage</th><th>Applied</th><th>Deadline</th><th><span class="apt-sr-only">Actions</span></th></tr>
+            </thead>
+            <tbody>
+              <% items.forEach((a) => { %>
+                <tr>
+                  <td>
+                    <strong><%= a.company %></strong>
+                    <% if (a.link) { %><a href="<%= a.link %>" class="apt-link trk-small" target="_blank" rel="noopener noreferrer">Posting &#8599;</a><% } %>
+                    <div class="apt-muted trk-small"><%= a.role %> &middot; via <%= (sources.find((s) => s.value === a.source) || { label: "Other" }).label %></div>
+                    <% if (a.notes) { %><div class="trk-note" title="<%= a.notes %>"><%= a.notes.length > 70 ? a.notes.slice(0, 70) + "..." : a.notes %></div><% } %>
+                  </td>
+                  <td><span class="apt-pill trk-stage is-<%= a.status %>"><%= statuses.find((s) => s.value === a.status).label %></span></td>
+                  <td class="apt-muted"><%= a.appliedOnText || "--" %></td>
+                  <td>
+                    <% if (!a.deadlineText) { %><span class="apt-muted">--</span>
+                    <% } else { %>
+                      <span class="apt-muted"><%= a.deadlineText %></span>
+                      <% if (a.deadlineSoon) { %><span class="apt-pill trk-due is-soon"><%= a.daysLeft === 0 ? "Today" : a.daysLeft + " day" + (a.daysLeft === 1 ? "" : "s") + " left" %></span><% } %>
+                      <% if (a.deadlinePassed) { %><span class="apt-pill trk-due is-passed">Passed</span><% } %>
+                    <% } %>
+                  </td>
+                  <td class="apt-right">
+                    <span class="trk-actions">
+                      <a href="/internships/<%= a._id %>/edit" class="apt-link">Edit</a>
+                      <%- include("../partials/trackerDelete", { action: "/internships/" + a._id + "/delete", label: a.company }) %>
+                    </span>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+  <% } %>
+</div>
+
+<%- include("../partials/appEnd") %>
+<%- include("../partials/footer") %>

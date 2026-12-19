@@ -1,0 +1,11 @@
+<%# Status filter links with counts. Needs: base, statuses, counts, total, status %>
+<nav class="res-filters trk-filters" aria-label="Filter by status">
+  <a href="<%= base %>" class="res-filter<%= status === "all" ? " is-active" : "" %>"<% if (status === "all") { %> aria-current="page"<% } %>>
+    All <span><%= total %></span>
+  </a>
+  <% statuses.forEach((s) => { %>
+    <a href="<%= base %>?status=<%= s.value %>" class="res-filter<%= status === s.value ? " is-active" : "" %>"<% if (status === s.value) { %> aria-current="page"<% } %>>
+      <%= s.label %> <span><%= counts[s.value] %></span>
+    </a>
+  <% }); %>
+</nav>

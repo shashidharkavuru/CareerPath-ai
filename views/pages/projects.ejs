@@ -1,0 +1,59 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+<%- include("../partials/appStart") %>
+
+<div class="apt-page">
+  <header class="apt-header">
+    <div>
+      <h1>My projects</h1>
+      <p>Your portfolio checklist: ideas, work in progress and finished projects for your resume.</p>
+    </div>
+    <a href="/projects/new" class="btn btn-primary">+ New project</a>
+  </header>
+
+  <% if (notice) { %><div class="alert alert-success" role="status"><%= notice %></div><% } %>
+
+  <% if (total === 0) { %>
+    <div class="apt-card apt-empty">
+      <%- include("../partials/icon", { name: "briefcase", size: 32 }) %>
+      <span>No projects yet. Add your first project, even if it is just an idea.</span>
+      <a href="/projects/new" class="btn btn-primary">Add a project</a>
+    </div>
+  <% } else { %>
+    <%- include("../partials/trackerFilters") %>
+
+    <% if (items.length === 0) { %>
+      <p class="apt-muted">No projects with this status.</p>
+    <% } %>
+    <div class="trk-grid">
+      <% items.forEach((p) => { %>
+        <article class="apt-card trk-card">
+          <div class="trk-card-head">
+            <span class="apt-pill trk-stage is-<%= p.status %>"><%= statuses.find((s) => s.value === p.status).label %></span>
+            <% if (p.completedText) { %><span class="apt-muted trk-small">Completed <%= p.completedText %></span><% } %>
+          </div>
+          <h2 class="trk-title"><%= p.title %></h2>
+          <% if (p.description) { %><p class="trk-desc"><%= p.description %></p><% } %>
+          <% if (p.techStack && p.techStack.length > 0) { %>
+            <ul class="trk-chips">
+              <% p.techStack.forEach((tech) => { %><li><%= tech %></li><% }); %>
+            </ul>
+          <% } %>
+          <div class="trk-card-foot">
+            <span class="trk-links">
+              <% if (p.githubUrl) { %><a href="<%= p.githubUrl %>" class="apt-link" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a><% } %>
+              <% if (p.liveUrl) { %><a href="<%= p.liveUrl %>" class="apt-link" target="_blank" rel="noopener noreferrer">Live &#8599;</a><% } %>
+            </span>
+            <span class="trk-actions">
+              <a href="/projects/<%= p._id %>/edit" class="apt-link">Edit</a>
+              <%- include("../partials/trackerDelete", { action: "/projects/" + p._id + "/delete", label: p.title }) %>
+            </span>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  <% } %>
+</div>
+
+<%- include("../partials/appEnd") %>
+<%- include("../partials/footer") %>

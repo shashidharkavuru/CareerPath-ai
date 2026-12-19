@@ -1,0 +1,8 @@
+<%# Two-step delete without JavaScript: "Delete" reveals a real confirm button. Needs: action, label %>
+<details class="trk-delete">
+  <summary class="apt-link trk-delete-toggle">Delete</summary>
+  <form method="POST" action="<%= action %>" class="trk-delete-confirm">
+    <span>Delete <strong><%= label %></strong>?</span>
+    <button type="submit" class="btn trk-btn-danger apt-btn-sm">Yes, delete</button>
+  </form>
+</details>

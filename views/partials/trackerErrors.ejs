@@ -1,0 +1,9 @@
+<%# Validation messages for the tracker forms. Needs: errors (array of strings) %>
+<% if (errors.length > 0) { %>
+  <div class="alert alert-error" role="alert">
+    Please fix the following:
+    <ul>
+      <% errors.forEach((message) => { %><li><%= message %></li><% }); %>
+    </ul>
+  </div>
+<% } %>

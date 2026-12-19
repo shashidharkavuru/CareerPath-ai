@@ -1221,66 +1221,6 @@
   list-style: none;
 }
 
-
-/* ================= History page ================= */
-.hist-chart {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.hist-grid {
-  stroke: var(--border);
-  stroke-width: 1;
-}
-
-.hist-axis {
-  font-size: 11px;
-  fill: var(--muted);
-}
-
-.hist-line {
-  fill: none;
-  stroke: var(--blue-600);
-  stroke-width: 2;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-
-.hist-dot {
-  fill: var(--blue-600);
-  stroke: var(--surface); /* 2px ring keeps dots readable on the line */
-  stroke-width: 2;
-  transition: r var(--transition);
-}
-
-.hist-hit {
-  fill: transparent; /* bigger invisible target makes hovering easy */
-}
-
-.hist-point:hover .hist-dot {
-  r: 7;
-}
-
-.hist-note {
-  margin-top: 10px;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.hist-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-  gap: 24px;
-  align-items: start;
-}
-
-.hist-bars {
-  display: grid;
-  gap: 12px;
-  list-style: none;
-}
-
 .hist-bar-row {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
@@ -1381,4 +1321,251 @@
   padding: 10px 12px;
   border-radius: 12px;
   background: var(--danger-50);
+}
+
+/* ================= Projects + Internship tracker ================= */
+.trk-filters {
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 16px;
+}
+
+.trk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+}
+
+.trk-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trk-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.trk-title {
+  font-size: 1.1rem;
+  color: var(--navy-900);
+}
+
+/* Long descriptions show 3 lines; the full text is on the edit page */
+.trk-desc {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.trk-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  list-style: none;
+}
+
+.trk-chips li {
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--navy-800);
+}
+
+.trk-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.trk-links,
+.trk-actions {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.trk-small {
+  font-size: 0.8rem;
+}
+
+/* Stage pills: colour plus a text label, never colour alone */
+.trk-stage.is-idea,
+.trk-stage.is-wishlist {
+  background: #f1f5f9;
+  color: var(--navy-800);
+}
+
+.trk-stage.is-building,
+.trk-stage.is-applied {
+  background: var(--blue-50);
+  color: var(--blue-700);
+}
+
+.trk-stage.is-online-test {
+  background: var(--cyan-50);
+  color: #155e75;
+}
+
+.trk-stage.is-interview {
+  background: var(--violet-50);
+  color: #6d28d9;
+}
+
+.trk-stage.is-completed,
+.trk-stage.is-offer {
+  background: var(--success-50);
+  color: #15803d;
+}
+
+.trk-stage.is-rejected {
+  background: var(--danger-50);
+  color: #b91c1c;
+}
+
+.trk-due {
+  display: table; /* own line under the date, keeps the column narrow */
+  margin-top: 4px;
+}
+
+.trk-due.is-soon {
+  background: var(--warning-50);
+  color: var(--warning);
+}
+
+.trk-due.is-passed {
+  background: var(--danger-50);
+  color: #b91c1c;
+}
+
+.trk-table td {
+  vertical-align: top;
+}
+
+/* Company column wraps so the actions stay visible without scrolling */
+.trk-table td:first-child {
+  min-width: 220px;
+  white-space: normal;
+}
+
+/* The page grid already spaces items; drop the alert's own margin */
+.apt-page > .alert {
+  margin-bottom: 0;
+}
+
+.trk-table td strong {
+  margin-right: 6px;
+  color: var(--navy-900);
+}
+
+.trk-note {
+  max-width: 280px;
+  margin-top: 4px;
+  overflow: hidden;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--muted);
+}
+
+.trk-honesty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---- Two-step delete (no JavaScript) ---- */
+.trk-delete summary {
+  list-style: none;
+  cursor: pointer;
+  color: #b91c1c;
+}
+
+.trk-delete summary::-webkit-details-marker {
+  display: none;
+}
+
+.trk-delete[open] summary {
+  color: var(--muted);
+}
+
+.trk-delete-confirm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 0.85rem;
+  white-space: normal;
+  text-align: left;
+}
+
+.trk-btn-danger {
+  border: none;
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.trk-btn-danger:hover {
+  background: #b91c1c;
+}
+
+/* ---- Forms ---- */
+.trk-form-page {
+  max-width: 760px;
+}
+
+.trk-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 0 18px;
+}
+
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--blue-600);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+.trk-optional {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.trk-form-note {
+  margin-top: -8px;
+  margin-bottom: 18px;
+}
+
+.trk-form-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
 }

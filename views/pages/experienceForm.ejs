@@ -1,0 +1,115 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+<%- include("../partials/appStart") %>
+<link rel="stylesheet" href="/css/experiences.css">
+
+<div class="apt-page trk-form-page">
+  <header class="apt-header">
+    <div>
+      <a href="<%= id ? "/experiences/" + id : "/experiences" %>" class="apt-link apt-back">&larr; <%= id ? "Back to the experience" : "All experiences" %></a>
+      <h1><%= id ? "Edit experience" : "Share a drive experience" %></h1>
+      <p>Describe only your own experience. Please don't name other students.</p>
+    </div>
+  </header>
+
+  <%- include("../partials/trackerErrors") %>
+
+  <form method="POST" action="<%= id ? "/experiences/" + id : "/experiences" %>" class="apt-card trk-form" novalidate>
+    <div class="trk-form-row">
+      <div class="form-group">
+        <label for="company">Company</label>
+        <input id="company" name="company" value="<%= values.company || "" %>" maxlength="80" required>
+      </div>
+      <div class="form-group">
+        <label for="role">Role</label>
+        <input id="role" name="role" value="<%= values.role || "" %>" maxlength="80" placeholder="Software Engineer Trainee" required>
+      </div>
+    </div>
+    <div class="trk-form-row">
+      <div class="form-group">
+        <label for="driveYear">Year of the drive</label>
+        <input id="driveYear" name="driveYear" type="number" min="<%= firstYear %>" max="<%= thisYear %>" step="1" value="<%= values.driveYear || "" %>" required>
+      </div>
+      <div class="form-group">
+        <label for="driveType">Drive type</label>
+        <select id="driveType" name="driveType">
+          <% driveTypes.forEach((t) => { %>
+            <option value="<%= t.value %>"<%= (values.driveType || "campus") === t.value ? " selected" : "" %>><%= t.label %></option>
+          <% }); %>
+        </select>
+      </div>
+    </div>
+    <div class="trk-form-row">
+      <div class="form-group">
+        <label for="minCgpa">Minimum CGPA announced <span class="trk-optional">(optional)</span></label>
+        <input id="minCgpa" name="minCgpa" type="number" min="0" max="10" step="0.01" value="<%= values.minCgpa || "" %>">
+      </div>
+      <div class="form-group">
+        <label for="backlogsAllowed">Active backlogs</label>
+        <select id="backlogsAllowed" name="backlogsAllowed">
+          <% backlogRules.forEach((b) => { %>
+            <option value="<%= b.value %>"<%= (values.backlogsAllowed || "not-mentioned") === b.value ? " selected" : "" %>><%= b.label %></option>
+          <% }); %>
+        </select>
+      </div>
+    </div>
+
+    <h2 class="exp-h2">Rounds, in order</h2>
+    <p class="form-hint">Fill one block per round. Leave the extra blocks as "No round".</p>
+    <% const extraFilled = values.round4Type || values.round5Type; %>
+    <% for (let i = 1; i <= maxRounds; i++) { %>
+      <% if (i === 4) { %>
+        <details class="exp-more"<%= extraFilled ? " open" : "" %>>
+          <summary class="apt-link">+ Add more rounds (4 and 5)</summary>
+      <% } %>
+      <fieldset class="exp-fieldset">
+        <legend>Round <%= i %></legend>
+        <div class="trk-form-row">
+          <div class="form-group">
+            <label for="round<%= i %>Type">Type</label>
+            <select id="round<%= i %>Type" name="round<%= i %>Type">
+              <option value="">No round</option>
+              <% roundTypes.forEach((r) => { %>
+                <option value="<%= r.value %>"<%= values["round" + i + "Type"] === r.value ? " selected" : "" %>><%= r.label %></option>
+              <% }); %>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="round<%= i %>Topics">Topics asked <span class="trk-optional">(comma separated)</span></label>
+            <input id="round<%= i %>Topics" name="round<%= i %>Topics" value="<%= values["round" + i + "Topics"] || "" %>" placeholder="Arrays, DBMS joins, OOP">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="round<%= i %>Notes">Notes <span class="trk-optional">(optional)</span></label>
+          <textarea id="round<%= i %>Notes" name="round<%= i %>Notes" rows="2" maxlength="500" placeholder="Duration, number of questions, difficulty..."><%= values["round" + i + "Notes"] || "" %></textarea>
+        </div>
+      </fieldset>
+      <% if (i === maxRounds) { %></details><% } %>
+    <% } %>
+
+    <div class="form-group">
+      <label for="result">Your result</label>
+      <select id="result" name="result">
+        <% results.forEach((r) => { %>
+          <option value="<%= r.value %>"<%= (values.result || "prefer-not-to-say") === r.value ? " selected" : "" %>><%= r.label %></option>
+        <% }); %>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="tips">Tips for juniors <span class="trk-optional">(optional)</span></label>
+      <textarea id="tips" name="tips" rows="4" maxlength="1000" placeholder="What would you prepare differently?"><%= values.tips || "" %></textarea>
+    </div>
+    <label class="exp-check">
+      <input type="checkbox" name="showName" value="on"<%= values.showName === "on" ? " checked" : "" %>>
+      Show my name and year with this post. If unticked, it shows "Anonymous student".
+    </label>
+
+    <div class="trk-form-actions">
+      <button type="submit" class="btn btn-primary"><%= id ? "Save changes" : "Share experience" %></button>
+      <a href="<%= id ? "/experiences/" + id : "/experiences" %>" class="btn btn-outline">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<%- include("../partials/appEnd") %>
+<%- include("../partials/footer") %>

@@ -1,0 +1,66 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+<%- include("../partials/appStart") %>
+<link rel="stylesheet" href="/css/experiences.css">
+
+<div class="apt-page">
+  <header class="apt-header">
+    <div>
+      <a href="/experiences" class="apt-link apt-back">&larr; All experiences</a>
+      <h1><%= experience.company %></h1>
+      <p><%= experience.role %> &middot; <%= experience.driveTypeLabel %> &middot; <%= experience.driveYear %></p>
+    </div>
+    <% if (experience.isOwner) { %>
+      <span class="trk-actions">
+        <a href="/experiences/<%= experience.id %>/edit" class="btn btn-outline">Edit</a>
+        <%- include("../partials/trackerDelete", { action: "/experiences/" + experience.id + "/delete", label: "this experience" }) %>
+      </span>
+    <% } %>
+  </header>
+
+  <% if (notice) { %><div class="alert alert-success" role="status"><%= notice %></div><% } %>
+
+  <p class="trk-honesty">Shared by a student, not verified by <%= experience.company %>. Rules change every year, so always check the official drive notice.</p>
+
+  <section class="apt-card">
+    <h2 class="exp-h2">Eligibility and result</h2>
+    <dl class="exp-facts">
+      <div><dt>Minimum CGPA</dt><dd><%= experience.eligibility && experience.eligibility.minCgpa !== undefined && experience.eligibility.minCgpa !== null ? experience.eligibility.minCgpa : "Not mentioned" %></dd></div>
+      <div><dt>Active backlogs</dt><dd><%= experience.backlogLabel %></dd></div>
+      <div><dt>Result</dt><dd><%= experience.resultLabel %></dd></div>
+      <div><dt>Shared by</dt><dd><%= experience.authorLabel %></dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2 class="exp-h2">Rounds, in order</h2>
+    <ol class="exp-rounds">
+      <% experience.rounds.forEach((r) => { %>
+        <li class="apt-card exp-round">
+          <h3 class="exp-round-title">Round <%= r.number %>: <%= r.label %></h3>
+          <% if (r.topicLinks.length > 0) { %>
+            <ul class="trk-chips" aria-label="Topics asked">
+              <% r.topicLinks.forEach((t) => { %>
+                <li><% if (t.href) { %><a href="<%= t.href %>" class="exp-chip-link"><%= t.text %></a><% } else { %><%= t.text %><% } %></li>
+              <% }); %>
+            </ul>
+          <% } %>
+          <% if (r.notes) { %><p class="exp-notes"><%= r.notes %></p><% } %>
+          <% if (r.practice) { %>
+            <a href="<%= r.practice.href %>" class="exp-practice"><%- include("../partials/icon", { name: "target", size: 16 }) %> <%= r.practice.text %> &rarr;</a>
+          <% } %>
+        </li>
+      <% }); %>
+    </ol>
+  </section>
+
+  <% if (experience.tips) { %>
+    <section class="apt-card">
+      <h2 class="exp-h2">Tips for juniors</h2>
+      <p class="exp-notes"><%= experience.tips %></p>
+    </section>
+  <% } %>
+</div>
+
+<%- include("../partials/appEnd") %>
+<%- include("../partials/footer") %>

@@ -1,0 +1,85 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+<%- include("../partials/appStart") %>
+<link rel="stylesheet" href="/css/experiences.css">
+
+<div class="apt-page">
+  <header class="apt-header">
+    <div>
+      <h1>Placement drive experiences</h1>
+      <p>Real drives, shared by students who attended them: eligibility, rounds and what was asked. Learn how drives work years before your own.</p>
+    </div>
+    <a href="/experiences/new" class="btn btn-primary">+ Share your experience</a>
+  </header>
+
+  <% if (notice) { %><div class="alert alert-success" role="status"><%= notice %></div><% } %>
+
+  <p class="trk-honesty">Shared by students, not verified by the companies. Rules change every year, so always check the official drive notice.</p>
+
+  <form method="GET" action="/experiences" class="apt-card exp-search" role="search">
+    <div class="form-group">
+      <label for="q">Company</label>
+      <input type="search" id="q" name="q" value="<%= filters.q %>" maxlength="50" placeholder="e.g. HCL">
+    </div>
+    <div class="form-group">
+      <label for="year">Year</label>
+      <select id="year" name="year">
+        <option value="">All years</option>
+        <% years.forEach((y) => { %>
+          <option value="<%= y %>"<%= filters.year === y ? " selected" : "" %>><%= y %></option>
+        <% }); %>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="type">Drive type</label>
+      <select id="type" name="type">
+        <option value="">All types</option>
+        <% driveTypes.forEach((t) => { %>
+          <option value="<%= t.value %>"<%= filters.type === t.value ? " selected" : "" %>><%= t.label %></option>
+        <% }); %>
+      </select>
+    </div>
+    <label class="exp-check">
+      <input type="checkbox" name="mine" value="1"<%= filters.mine ? " checked" : "" %>> Only my posts
+    </label>
+    <div class="exp-search-actions">
+      <button type="submit" class="btn btn-primary">Search</button>
+      <% if (hasFilters) { %><a href="/experiences" class="apt-link">Clear</a><% } %>
+    </div>
+  </form>
+
+  <% if (items.length === 0) { %>
+    <div class="apt-card apt-empty">
+      <%- include("../partials/icon", { name: "briefcase", size: 32 }) %>
+      <% if (hasFilters) { %>
+        <span>No experiences match these filters.</span>
+      <% } else { %>
+        <span>No experiences shared yet. If you have attended a placement drive or internship interview, be the first to help your juniors.</span>
+        <a href="/experiences/new" class="btn btn-primary">Share your experience</a>
+      <% } %>
+    </div>
+  <% } else { %>
+    <div class="trk-grid">
+      <% items.forEach((e) => { %>
+        <article class="apt-card trk-card">
+          <div class="trk-card-head">
+            <span class="apt-pill trk-stage is-applied"><%= e.driveTypeLabel %></span>
+            <span class="apt-muted trk-small"><%= e.driveYear %></span>
+          </div>
+          <h2 class="trk-title"><a href="/experiences/<%= e.id %>" class="exp-title-link"><%= e.company %></a></h2>
+          <p class="trk-desc"><%= e.role %></p>
+          <ol class="exp-flow" aria-label="Rounds in order">
+            <% e.rounds.forEach((r) => { %><li><%= r.label %></li><% }); %>
+          </ol>
+          <div class="trk-card-foot">
+            <span class="apt-muted trk-small"><%= e.authorLabel %> &middot; <%= e.resultLabel %></span>
+            <a href="/experiences/<%= e.id %>" class="apt-link exp-read">Read &rarr;</a>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  <% } %>
+</div>
+
+<%- include("../partials/appEnd") %>
+<%- include("../partials/footer") %>

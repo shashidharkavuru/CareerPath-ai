@@ -16,6 +16,7 @@ const codingRoutes = require("./routes/codingRoutes");
 const aptitudeRoutes = require("./routes/aptitudeRoutes");
 const trackerRouter = require("./routes/trackerRoutes");
 const assistantRoutes = require("./routes/assistantRoutes");
+const experienceRoutes = require("./routes/experienceRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -46,6 +47,7 @@ app.use("/aptitude", aptitudeRoutes);
 app.use("/projects", trackerRouter("projects"));
 app.use("/internships", trackerRouter("internships"));
 app.use("/assistant", assistantRoutes);
+app.use("/experiences", experienceRoutes);
 
 // ---------- 404: no route matched ----------
 app.use((req, res) => {

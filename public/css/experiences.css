@@ -1,0 +1,171 @@
+/* public/css/experiences.css
+   Placement Drive Experiences. Most styling is reused from aptitude.css (apt-, trk- classes). */
+
+.exp-search {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px 16px;
+  align-items: end;
+}
+
+.exp-search .form-group {
+  margin: 0;
+}
+
+.exp-search-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.exp-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.exp-check input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.exp-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.exp-title-link:hover {
+  color: var(--blue-600);
+}
+
+/* "Aptitude test -> Coding test -> Technical interview" */
+.exp-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+  color: var(--navy-800);
+}
+
+.exp-flow li + li::before {
+  content: "\2192";
+  margin-right: 6px;
+  color: #94a3b8;
+}
+
+.exp-h2 {
+  margin: 8px 0 12px;
+  font-size: 1.1rem;
+  color: var(--navy-900);
+}
+
+.exp-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px 20px;
+  margin: 0;
+}
+
+.exp-facts dt {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.exp-facts dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+.exp-rounds {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.exp-round {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exp-round-title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.exp-chip-link {
+  color: var(--blue-600);
+  text-decoration: none;
+}
+
+.exp-chip-link:hover {
+  text-decoration: underline;
+}
+
+.exp-notes {
+  margin: 0;
+  line-height: 1.6;
+  white-space: pre-line; /* keep the line breaks the student typed */
+  overflow-wrap: anywhere;
+}
+
+.exp-practice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--blue-700);
+  background: var(--blue-50);
+  text-decoration: none;
+}
+
+.exp-practice:hover {
+  background: #e0e7ff;
+}
+
+.exp-fieldset {
+  margin: 0 0 16px;
+  padding: 12px 16px 4px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.exp-fieldset legend {
+  padding: 0 6px;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .exp-search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.exp-read {
+  white-space: nowrap;
+}
+
+.exp-more {
+  margin: 0 0 16px;
+}
+
+.exp-more summary {
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.exp-check + .trk-form-actions {
+  margin-top: 16px;
+}

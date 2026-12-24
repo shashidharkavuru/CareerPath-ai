@@ -1,0 +1,178 @@
+/* public/css/readiness.css
+   Placement Readiness card on the dashboard. Uses the colour tokens from style.css. */
+
+.rdy-card {
+  margin-bottom: 24px;
+}
+
+.rdy-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.rdy-ring {
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+}
+
+.rdy-ring-bg {
+  fill: none;
+  stroke: #e2e8f0;
+  stroke-width: 10;
+}
+
+.rdy-ring-fill {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.rdy-strong .rdy-ring-fill { stroke: var(--success); }
+.rdy-developing .rdy-ring-fill { stroke: var(--warning); }
+.rdy-needs-work .rdy-ring-fill { stroke: var(--danger); }
+
+.rdy-ring-num {
+  font-size: 30px;
+  font-weight: 700;
+  fill: var(--text);
+}
+
+.rdy-ring-sub {
+  font-size: 12px;
+  fill: #64748b;
+}
+
+.rdy-heading {
+  min-width: 0;
+}
+
+.rdy-title {
+  margin: 6px 0 4px;
+  font-size: 1.5rem;
+}
+
+.rdy-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.rdy-text-strong { color: var(--success); }
+.rdy-text-developing { color: var(--warning); }
+.rdy-text-needs-work { color: var(--danger); }
+
+.rdy-fill-strong { background: var(--success); }
+.rdy-fill-developing { background: var(--warning); }
+.rdy-fill-needs-work { background: var(--danger); }
+
+.rdy-stages {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.rdy-stage-head {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.rdy-stage-name {
+  font-weight: 600;
+}
+
+.rdy-stage-score {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rdy-items {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 4px 20px;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.rdy-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rdy-stage-off .rdy-stage-name,
+.rdy-stage-off .rdy-stage-score {
+  color: #94a3b8;
+}
+
+.rdy-off-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.rdy-subtitle {
+  margin: 24px 0 10px;
+  font-size: 1.05rem;
+}
+
+.rdy-actions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.rdy-actions li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--blue-50);
+}
+
+.rdy-gain {
+  flex-shrink: 0;
+  min-width: 40px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--blue-600);
+}
+
+.rdy-action-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9rem;
+}
+
+.rdy-actions .card-link {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .rdy-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rdy-actions li {
+    flex-wrap: wrap;
+  }
+}

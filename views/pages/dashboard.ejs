@@ -7,6 +7,8 @@
   <p class="dashboard-subtitle"><%= user.email %> &middot; Year <%= user.year %></p>
 </header>
 
+<%- include("../partials/readinessCard") %>
+
 <div class="card-grid">
   <section class="card">
     <span class="badge">Overall roadmap</span>
@@ -75,3 +77,4 @@
 
 <%- include("../partials/appEnd") %>
 <%- include("../partials/footer") %>
+

@@ -1,0 +1,62 @@
+<%# Placement Readiness Score card (dashboard). Numbers come from services/readinessService.js %>
+<link rel="stylesheet" href="/css/readiness.css">
+<section class="card rdy-card" aria-labelledby="rdy-title">
+  <div class="rdy-top">
+    <svg class="rdy-ring rdy-<%= readiness.band.level %>" viewBox="0 0 120 120" role="img"
+         aria-label="Readiness score <%= readiness.total %> out of <%= readiness.max %>">
+      <circle cx="60" cy="60" r="<%= readiness.ring.radius %>" class="rdy-ring-bg"/>
+      <circle cx="60" cy="60" r="<%= readiness.ring.radius %>" class="rdy-ring-fill"
+              stroke-dasharray="<%= readiness.ring.dash %> <%= readiness.ring.circumference %>"
+              transform="rotate(-90 60 60)"/>
+      <text x="60" y="62" text-anchor="middle" class="rdy-ring-num"><%= readiness.total %></text>
+      <text x="60" y="82" text-anchor="middle" class="rdy-ring-sub">of <%= readiness.max %></text>
+    </svg>
+    <div class="rdy-heading">
+      <span class="badge">Placement readiness</span>
+      <h2 id="rdy-title" class="rdy-title rdy-text-<%= readiness.band.level %>"><%= readiness.band.label %></h2>
+      <p class="rdy-note">Scored on the stages companies usually use to shortlist students. A self-check to guide your preparation, not a hiring prediction.</p>
+    </div>
+  </div>
+
+  <ol class="rdy-stages">
+    <% readiness.stages.forEach((stage, i) => { %>
+      <li class="rdy-stage">
+        <div class="rdy-stage-head">
+          <span class="rdy-stage-name"><%= i + 1 %>. <%= stage.title %></span>
+          <span class="rdy-stage-score rdy-text-<%= stage.band.level %>"><%= stage.points %> / <%= stage.max %> &middot; <%= stage.band.label %></span>
+        </div>
+        <div class="progress" role="progressbar" aria-label="<%= stage.title %>"
+             aria-valuenow="<%= stage.band.percent %>" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-fill rdy-fill-<%= stage.band.level %>" style="width: <%= stage.band.percent %>%"></div>
+        </div>
+        <ul class="rdy-items">
+          <% stage.items.forEach((item) => { %>
+            <li><span><%= item.label %></span><span><%= item.points %>/<%= item.max %></span></li>
+          <% }); %>
+        </ul>
+      </li>
+    <% }); %>
+    <li class="rdy-stage rdy-stage-off">
+      <div class="rdy-stage-head">
+        <span class="rdy-stage-name">4. HR interview</span>
+        <span class="rdy-stage-score">Not assessed yet</span>
+      </div>
+      <p class="rdy-off-note">Communication and attitude can't be measured honestly from this data, so this stage is not scored.</p>
+    </li>
+  </ol>
+
+  <h3 class="rdy-subtitle">What to improve next</h3>
+  <% if (readiness.actions.length === 0) { %>
+    <p class="rdy-note">Every measured part is at full marks. Keep practising so your skills stay sharp.</p>
+  <% } else { %>
+    <ol class="rdy-actions">
+      <% readiness.actions.forEach((action) => { %>
+        <li>
+          <span class="rdy-gain">+<%= action.missing %></span>
+          <span class="rdy-action-text"><%= action.text %></span>
+          <% if (action.href) { %><a href="<%= action.href %>" class="card-link">Go &rarr;</a><% } %>
+        </li>
+      <% }); %>
+    </ol>
+  <% } %>
+</section>

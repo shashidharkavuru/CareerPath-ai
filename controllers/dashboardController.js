@@ -6,6 +6,7 @@ const { getRoadmapSummary } = require("../services/progressService");
 const { getCodingSummary } = require("../services/codingService");
 const { getAptitudeSummary } = require("../services/aptitudeStatsService");
 const { getTrackerSummary } = require("../services/trackerService");
+const { getReadiness } = require("../services/readinessService");
 
 const PROFILE_FIELDS = ["college", "branch", "languages", "skills", "careerGoal"];
 
@@ -32,6 +33,8 @@ async function showDashboard(req, res) {
     getTrackerSummary(user._id),
   ]);
   const currentYearProgress = roadmap.years.find((entry) => entry.year === user.year) || null;
+  // Reuses the roadmap and coding summaries above, so they are not loaded twice
+  const readiness = await getReadiness(user, { roadmap, coding });
 
   return res.render("pages/dashboard", {
     title: "Dashboard",
@@ -43,7 +46,9 @@ async function showDashboard(req, res) {
     aptitude,
     tracker,
     currentYearProgress,
+    readiness,
   });
 }
 
 module.exports = { showDashboard };
+

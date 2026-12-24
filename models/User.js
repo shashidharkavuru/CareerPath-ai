@@ -101,6 +101,20 @@ const userSchema = new mongoose.Schema(
         message: "Please choose a valid career goal",
       },
     },
+
+    // --- Placement readiness (optional, typed by the student) ---
+    cgpa: {
+      type: Number,
+      min: [0, "CGPA must be between 0 and 10"],
+      max: [10, "CGPA must be between 0 and 10"],
+    },
+    activeBacklogs: {
+      type: Number,
+      default: 0,
+      min: [0, "Active backlogs must be between 0 and 30"],
+      max: [30, "Active backlogs must be between 0 and 30"],
+      validate: { validator: Number.isInteger, message: "Active backlogs must be a whole number" },
+    },
   },
   { timestamps: true }
 );

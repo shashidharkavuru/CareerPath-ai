@@ -12,13 +12,13 @@ const YEARS = [
 
 const FEATURES = [
   { title: "Four-Year Roadmap", text: "Year-specific tasks with progress tracking and recommended next steps." },
-  { title: "Coding Practice", text: "Topic-wise DSA questions with hints, solutions and complexity analysis." },
-  { title: "Aptitude Tests", text: "Timed multiple-choice tests with automatic scoring and explanations." },
-  { title: "Project Ideas", text: "Beginner to advanced projects matched to your year and skills." },
-  { title: "Internship Tracker", text: "Track each application from Interested to Selected." },
-  { title: "Communication Lab", text: "Practise self-introductions, group discussion topics and HR questions." },
-  { title: "AI Career Assistant", text: "Ask career questions and get guidance based on your profile." },
-  { title: "Progress Dashboard", text: "See your roadmap, coding and test progress in one place." },
+  { title: "Placement Readiness Score", text: "See how you would score at each shortlisting stage, and the 3 changes that help most." },
+  { title: "Coding Practice", text: "Topic-wise DSA questions with hints, approach and complexity analysis." },
+  { title: "Aptitude Tests", text: "Timed tests scored on the server, with explanations and topic-wise strengths." },
+  { title: "Drive Experiences", text: "Learn from seniors: real drive rounds, eligibility and the topics asked." },
+  { title: "AI Career Assistant", text: "Ask career questions anytime. Answers use your year, branch, goal and skills." },
+  { title: "Projects and Internships", text: "Track projects from idea to completed, and applications from wishlist to offer." },
+  { title: "Progress Dashboard", text: "Roadmap, coding, aptitude and readiness, all in one place." },
 ];
 
 function showLandingPage(req, res) {

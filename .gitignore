@@ -10,3 +10,5 @@ npm-debug.log*
 # Files the operating system creates
 Thumbs.db
 .DS_Store
+
+careerpath-*.txt
